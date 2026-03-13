@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Deutsch Meister V4</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070e;--s1:#10101a;--s2:#181825;--bd:#222235;--ac:#f5c518;--red:#e8534a;--grn:#4ade80;--blu:#60a5fa;--pur:#a78bfa;--tx:#eeeef5;--mt:#52527a;--mono:'IBM Plex Mono',monospace;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans',sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:72px;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:997;}
+
+/* HEADER */
+header{background:var(--s1);border-bottom:1px solid var(--bd);padding:11px 14px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.12em;color:var(--ac);}
+.logo span{color:var(--tx);}
+.hbadges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
+.hb{font-family:var(--mono);font-size:.6rem;padding:3px 8px;letter-spacing:.08em;font-weight:600;}
+.hb-lv{background:var(--ac);color:#000;}
+.hb-str{border:1px solid var(--red);color:var(--red);}
+.hb-xp{border:1px solid var(--bd);color:var(--mt);}
+.hb-day{border:1px solid var(--pur);color:var(--pur);}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--bd);display:flex;z-index:100;}
+.nb{flex:1;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;color:var(--mt);font-family:var(--mono);font-size:.5rem;letter-spacing:.04em;transition:color .2s;border-top:2px solid transparent;}
+.nb .ni{font-size:1.1rem;}
+.nb.on{color:var(--ac);border-top-color:var(--ac);}
+
+/* APP */
+.app{max-width:640px;margin:0 auto;padding:16px 13px 16px;}
+.scr{display:none;}.scr.on{display:block;animation:fu .25s ease;}
+@keyframes fu{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* DESKTOP TABS */
+.dtabs{display:none;gap:3px;margin-bottom:20px;border-bottom:1px solid var(--bd);overflow-x:auto;}
+@media(min-width:640px){.dtabs{display:flex;}.bnav{display:none;}body{padding-bottom:16px;}}
+.dtab{font-family:var(--mono);font-size:.62rem;padding:8px 13px;background:none;border:none;color:var(--mt);cursor:pointer;letter-spacing:.08em;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.dtab:hover{color:var(--tx);}
+.dtab.on{color:var(--ac);border-bottom-color:var(--ac);}
+
+/* TYPOGRAPHY */
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.06em;color:var(--ac);margin-bottom:2px;}
+.psub{font-family:var(--mono);font-size:.62rem;color:var(--mt);letter-spacing:.12em;margin-bottom:18px;}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--bd);padding:16px;}
+.card+.card{margin-top:9px;}
+
+/* STATS */
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:14px;}
+.sc{background:var(--s1);border:1px solid var(--bd);padding:12px;text-align:center;}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--ac);line-height:1;}
+.sl{font-family:var(--mono);font-size:.55rem;color:var(--mt);letter-spacing:.1em;margin-top:2px;}
+
+/* TODAY */
+.tcard{background:var(--s1);border:1px solid var(--ac);padding:14px;margin-bottom:12px;}
+.tcard h3{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;color:var(--ac);margin-bottom:5px;}
+.tcard p{font-size:.8rem;color:var(--mt);margin-bottom:8px;}
+.pbar{height:4px;background:var(--bd);}
+.pfill{height:100%;background:var(--grn);transition:width .5s;}
+.plbl{font-family:var(--mono);font-size:.6rem;color:var(--mt);margin-top:4px;letter-spacing:.07em;}
+
+/* ACTION GRID */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px;}
+.abtn{background:var(--s1);border:1px solid var(--bd);padding:14px 11px;cursor:pointer;text-align:left;transition:all .2s;display:flex;flex-direction:column;gap:5px;}
+.abtn:hover,.abtn:active{border-color:var(--ac);transform:translateY(-1px);}
+.abtn .ai{font-size:1.5rem;}
+.abtn .at{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.05em;color:var(--tx);}
+.abtn .as{font-size:.7rem;color:var(--mt);}
+
+/* VOCAB */
+.rbar{display:flex;gap:5px;margin-bottom:11px;flex-wrap:wrap;}
+.ri{font-family:var(--mono);font-size:.6rem;padding:3px 9px;border:1px solid var(--bd);color:var(--mt);letter-spacing:.05em;}
+.ri b{color:var(--tx);}
+.cprog{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-family:var(--mono);font-size:.63rem;color:var(--mt);}
+.cpbar{flex:1;height:3px;background:var(--bd);}
+.cpfill{height:100%;background:var(--ac);transition:width .3s;}
+.vcard{background:var(--s1);border:1px solid var(--bd);padding:26px 18px;text-align:center;margin-bottom:12px;cursor:pointer;position:relative;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .2s;}
+.vcard:active{border-color:var(--ac);}
+.vtag{position:absolute;top:9px;right:11px;font-family:var(--mono);font-size:.55rem;color:var(--mt);letter-spacing:.08em;}
+.vrevtag{position:absolute;top:9px;left:11px;font-family:var(--mono);font-size:.55rem;padding:1px 5px;border:1px solid var(--red);color:var(--red);}
+.vart{font-family:var(--mono);font-size:.75rem;color:var(--mt);letter-spacing:.1em;margin-bottom:3px;}
+.vword{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--ac);letter-spacing:.04em;line-height:1;}
+.vtr{font-size:.95rem;color:var(--tx);margin-top:9px;display:none;}
+.vtr.on{display:block;animation:fu .2s;}
+.vex{font-style:italic;font-size:.78rem;color:var(--mt);margin-top:7px;line-height:1.5;display:none;max-width:360px;}
+.vex.on{display:block;animation:fu .2s;}
+.vhint{font-family:var(--mono);font-size:.58rem;color:var(--mt);opacity:.55;margin-top:12px;letter-spacing:.1em;}
+.spkbtn{background:none;border:1px solid var(--bd);color:var(--mt);padding:6px 14px;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px;margin:8px auto 0;}
+.spkbtn:hover,.spkbtn:active{border-color:var(--blu);color:var(--blu);}
+.spkbtn.spking{border-color:var(--blu);color:var(--blu);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.rrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.rbtn{padding:11px 5px;border:1px solid var(--bd);background:none;cursor:pointer;font-family:var(--mono);font-size:.65rem;letter-spacing:.04em;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx);}
+.rbtn span{font-size:.55rem;color:var(--mt);}
+.rbtn.r0{color:var(--red);border-color:var(--red);}
+.rbtn.r2{color:var(--grn);border-color:var(--grn);}
+.rbtn:active{opacity:.6;}
+
+/* QUIZ */
+.qhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.qlbl{font-family:var(--mono);font-size:.65rem;color:var(--mt);letter-spacing:.08em;}
+.qbox{background:var(--s1);border-left:3px solid var(--ac);padding:16px 14px;margin-bottom:14px;}
+.qtype{font-family:var(--mono);font-size:.58rem;color:var(--mt);letter-spacing:.15em;margin-bottom:5px;}
+.qtext{font-size:1.25rem;font-weight:600;line-height:1.3;}
+.qspk{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:3px;opacity:.5;transition:opacity .2s;}
+.qspk:hover{opacity:1;}
+.qsub{font-size:.76rem;color:var(--mt);margin-top:3px;font-style:italic;}
+.ogrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
+.obtn{background:var(--s1);border:1px solid var(--bd);padding:11px 9px;cursor:pointer;font-size:.85rem;text-align:left;color:var(--tx);transition:all .2s;display:flex;align-items:center;gap:6px;font-family:'IBM Plex Sans',sans-serif;}
+.ok{font-family:var(--mono);font-size:.58rem;color:var(--mt);flex-shrink:0;width:13px;}
+.obtn:active:not(.dis){border-color:var(--ac);}
+.obtn.cor{border-color:var(--grn);background:rgba(74,222,128,.07);color:var(--grn);}
+.obtn.wrg{border-color:var(--red);background:rgba(232,83,74,.07);color:var(--red);}
+.obtn.dis{cursor:not-allowed;}
+.qfb{padding:11px 13px;font-size:.8rem;line-height:1.5;display:none;margin-bottom:11px;}
+.qfb.on{display:block;animation:fu .2s;}
+.qfb.good{background:rgba(74,222,128,.06);border-left:3px solid var(--grn);color:var(--grn);}
+.qfb.bad{background:rgba(232,83,74,.06);border-left:3px solid var(--red);color:var(--red);}
+.nqbtn{background:var(--ac);color:#000;border:none;padding:12px;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;cursor:pointer;font-weight:600;display:none;width:100%;}
+.nqbtn.on{display:block;}
+.nqbtn:active{opacity:.8;}
+
+/* MATCHING GAME */
+.mgame{margin-bottom:12px;}
+.mgame-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.mgame-score{font-family:var(--mono);font-size:.65rem;color:var(--mt);letter-spacing:.08em;}
+.mgame-timer{font-family:var(--mono);font-size:.65rem;color:var(--ac);letter-spacing:.08em;}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.mcol{display:flex;flex-direction:column;gap:6px;}
+.mcard{background:var(--s1);border:1px solid var(--bd);padding:11px 10px;cursor:pointer;font-size:.85rem;text-align:center;transition:all .2s;min-height:44px;display:flex;align-items:center;justify-content:center;line-height:1.3;}
+.mcard.de-card{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.04em;color:var(--ac);}
+.mcard.tr-card{font-style:italic;color:var(--mt);}
+.mcard:active{border-color:var(--ac);}
+.mcard.sel{border-color:var(--ac);background:rgba(245,197,24,.08);color:var(--ac);}
+.mcard.matched{border-color:var(--grn);background:rgba(74,222,128,.07);opacity:.6;cursor:default;color:var(--grn);}
+.mcard.wrong-flash{border-color:var(--red);background:rgba(232,83,74,.1);animation:shake .3s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.mnew-btn{background:var(--ac);color:#000;border:none;padding:12px;font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;cursor:pointer;font-weight:600;width:100%;margin-top:10px;display:none;}
+.mnew-btn.on{display:block;}
+.mresult{text-align:center;padding:16px;font-family:var(--mono);font-size:.8rem;color:var(--grn);display:none;}
+.mresult.on{display:block;animation:fu .3s;}
+
+/* GRAMMAR */
+.gtabs{display:flex;gap:3px;margin-bottom:14px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;}
+.gtabs::-webkit-scrollbar{display:none;}
+.gtab{font-family:var(--mono);font-size:.6rem;padding:6px 11px;background:var(--s1);border:1px solid var(--bd);color:var(--mt);cursor:pointer;white-space:nowrap;letter-spacing:.06em;transition:all .2s;flex-shrink:0;}
+.gtab.on{background:var(--ac);color:#000;border-color:var(--ac);}
+.gtab.locked{opacity:.35;cursor:not-allowed;}
+.gsec{display:none;}.gsec.on{display:block;animation:fu .2s;}
+.gblock{background:var(--s1);border:1px solid var(--bd);padding:16px;margin-bottom:9px;}
+.gblock h3{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.06em;color:var(--ac);margin-bottom:10px;}
+.gblock p{font-size:.8rem;color:var(--mt);line-height:1.6;margin-bottom:9px;}
+.gt{width:100%;border-collapse:collapse;font-size:.77rem;font-family:var(--mono);}
+.gt td,.gt th{padding:6px 9px;border:1px solid var(--bd);text-align:left;}
+.gt th{background:var(--s2);color:var(--mt);font-size:.62rem;letter-spacing:.1em;}
+.de{color:var(--ac);}.trc{color:var(--mt);font-style:italic;}.hl{color:var(--ac);font-weight:600;}
+.tip{margin-top:9px;background:var(--s2);border-left:3px solid var(--ac);padding:9px 12px;font-size:.78rem;line-height:1.6;}
+.tip strong{color:var(--ac);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;}
+.spi{background:none;border:none;cursor:pointer;font-size:.9rem;opacity:.45;transition:opacity .2s;vertical-align:middle;padding:0 2px;}
+.spi:hover{opacity:1;}
+.lock-banner{background:var(--s2);border:1px solid var(--bd);padding:20px;text-align:center;}
+.lock-banner .li{font-size:2rem;margin-bottom:8px;}
+.lock-banner p{font-size:.82rem;color:var(--mt);line-height:1.5;}
+.lock-banner strong{color:var(--ac);font-family:var(--mono);font-size:.78rem;}
+
+/* PHRASES */
+.pcat{font-family:var(--mono);font-size:.62rem;color:var(--ac);letter-spacing:.15em;margin:18px 0 7px;padding-bottom:4px;border-bottom:1px solid var(--bd);}
+.pitem{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;background:var(--s1);border:1px solid var(--bd);margin-bottom:5px;}
+.pspk{background:none;border:none;cursor:pointer;font-size:1rem;opacity:.45;flex-shrink:0;padding:2px;transition:opacity .2s;}
+.pspk:hover,.pspk:active{opacity:1;}
+.ptxts{flex:1;}
+.pde{font-size:.88rem;font-weight:600;color:var(--tx);}
+.ptr{font-size:.75rem;color:var(--mt);font-style:italic;margin-top:1px;}
+
+/* SENTENCES */
+.sitem{background:var(--s1);border:1px solid var(--bd);padding:13px 14px;margin-bottom:7px;}
+.sde{font-size:1rem;font-weight:600;color:var(--ac);margin-bottom:3px;display:flex;align-items:center;gap:7px;}
+.str{font-size:.8rem;color:var(--mt);font-style:italic;}
+.snote{font-family:var(--mono);font-size:.6rem;color:var(--bd);margin-top:7px;letter-spacing:.07em;}
+
+/* PRINT / EXPORT */
+.print-section{margin-bottom:12px;}
+.print-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;color:var(--ac);margin-bottom:8px;}
+.print-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.pbtn{background:var(--s1);border:1px solid var(--bd);padding:14px 12px;cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.pbtn:hover,.pbtn:active{border-color:var(--ac);}
+.pbtn .pi{font-size:1.6rem;}
+.pbtn .pt{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.05em;color:var(--tx);}
+.pbtn .ps{font-size:.7rem;color:var(--mt);}
+
+/* PROGRESS */
+.mblock{background:var(--s1);border:1px solid var(--bd);padding:14px;margin-bottom:7px;}
+.mblock.active-m{border-color:var(--ac);}
+.mblock h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.05em;color:var(--ac);margin-bottom:7px;}
+.mblock ul{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.mblock li{font-size:.79rem;color:var(--mt);padding-left:13px;position:relative;line-height:1.4;}
+.mblock li::before{content:'→';position:absolute;left:0;color:var(--ac);}
+
+/* TOAST */
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--ac);color:#000;font-family:var(--mono);font-size:.72rem;padding:7px 14px;letter-spacing:.08em;font-weight:600;transition:transform .3s;z-index:500;white-space:nowrap;}
+.toast.on{transform:translateX(-50%) translateY(0);}
+
+/* PRINT STYLES */
+@media print{
+  header,.bnav,.dtabs,.no-print{display:none!important;}
+  body{background:white!important;color:black!important;padding:0;}
+  .print-page{page-break-after:always;}
+  .app{max-width:100%;padding:10px;}
+  .card,.gblock,.sitem,.pitem,.mblock{border:1px solid #ccc!important;background:white!important;}
+  .de,.ac,.ptitle,.gblock h3,.mblock h3{color:#c8860a!important;}
+  .tx{color:#000!important;}
+  .mt,.trc,.str,.ptr{color:#555!important;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DEUTSCH<span>M</span></div>
+  <div class="hbadges">
+    <div class="hb hb-day" id="hDay">GÜN 1</div>
+    <div class="hb hb-str" id="hStr">🔥 1</div>
+    <div class="hb hb-xp" id="hXP">0 XP</div>
+    <div class="hb hb-lv" id="hLv">A1</div>
+  </div>
+</header>
+
+<div class="app">
+<div class="dtabs">
+  <button class="dtab on" onclick="go('home')">🏠 ANA</button>
+  <button class="dtab" onclick="go('vocab')">🔤 KELİME</button>
+  <button class="dtab" onclick="go('quiz')">⚡ QUIZ</button>
+  <button class="dtab" onclick="go('match')">🎮 EŞLEŞTİR</button>
+  <button class="dtab" onclick="go('grammar')">📐 GRAMER</button>
+  <button class="dtab" onclick="go('phrases')">💬 KALIPLAR</button>
+  <button class="dtab" onclick="go('sentences')">📝 CÜMLELER</button>
+  <button class="dtab" onclick="go('export')">🖨️ ÇIKTI</button>
+  <button class="dtab" onclick="go('progress')">📊 PLAN</button>
+</div>
+
+<!-- ===== HOME ===== -->
+<div class="scr on" id="scr-home">
+  <div class="tcard">
+    <h3>📅 BUGÜNKÜ ÇALIŞMA</h3>
+    <p id="todayTxt">Bugün 10 yeni kelime seni bekliyor!</p>
+    <div class="pbar"><div class="pfill" id="todayFill" style="width:0%"></div></div>
+    <div class="plbl" id="todayLbl">0 / 10 tamamlandı</div>
+  </div>
+  <div class="sgrid">
+    <div class="sc"><div class="sv" id="sL">0</div><div class="sl">ÖĞRENİLEN</div></div>
+    <div class="sc"><div class="sv" id="sR">0</div><div class="sl">TEKRAR BEKLER</div></div>
+    <div class="sc"><div class="sv" id="sS">1</div><div class="sl">GÜN SERİ</div></div>
+    <div class="sc"><div class="sv" id="sX">0</div><div class="sl">TOPLAM XP</div></div>
+  </div>
+  <div class="agrid">
+    <button class="abtn" onclick="go('vocab')"><div class="ai">🔤</div><div class="at">Kelimeler</div><div class="as" id="vocabAs">10 yeni</div></button>
+    <button class="abtn" onclick="go('quiz')"><div class="ai">⚡</div><div class="at">Quiz</div><div class="as">XP kazan</div></button>
+    <button class="abtn" onclick="go('match')"><div class="ai">🎮</div><div class="at">Eşleştir</div><div class="as">Hafıza oyunu</div></button>
+    <button class="abtn" onclick="go('grammar')"><div class="ai">📐</div><div class="at">Gramer</div><div class="as" id="gramAs">A1 açık</div></button>
+    <button class="abtn" onclick="go('phrases')"><div class="ai">💬</div><div class="at">Kalıplar</div><div class="as">🔊 sesli</div></button>
+    <button class="abtn" onclick="go('export')"><div class="ai">🖨️</div><div class="at">Çıktı Al</div><div class="as">PDF / Yazdır</div></button>
+  </div>
+  <div style="margin-top:4px;">
+    <div class="ptitle" style="font-size:1.1rem;margin-bottom:7px;">6 AYLIK YOL</div>
+    <div id="homeTimeline"></div>
+  </div>
+</div>
+
+<!-- ===== VOCAB ===== -->
+<div class="scr" id="scr-vocab">
+  <div class="ptitle">Kelime Kartları</div>
+  <div class="psub">// TIKLA → ÇEVİRİ + ÖRNEK + 🔊</div>
+  <div class="rbar">
+    <div class="ri">📅 YENİ: <b id="riN">0</b></div>
+    <div class="ri">🔄 TEKRAR: <b id="riR">0</b></div>
+    <div class="ri">✅ TOPLAM: <b id="riD">0</b></div>
+  </div>
+  <div class="cprog">
+    <span id="cpL">0/0</span>
+    <div class="cpbar"><div class="cpfill" id="cpF" style="width:0%"></div></div>
+    <span id="cpR">GÜN 1</span>
+  </div>
+  <div class="vcard" id="vcard" onclick="flipV()">
+    <div class="vrevtag" id="vRevTag" style="display:none">🔄 TEKRAR</div>
+    <div class="vtag" id="vTag">GÜN 1</div>
+    <div class="vart" id="vArt"></div>
+    <div class="vword" id="vWord">...</div>
+    <div class="vtr" id="vTr"></div>
+    <div class="vex" id="vEx"></div>
+    <div class="vhint" id="vHint">[ TIKLA → ÇEVİRİ + ÖRNEK ]</div>
+  </div>
+  <button class="spkbtn" id="spkBtn" onclick="spkCard()"><span>🔊</span><span id="spkTxt">SESLİ OKU</span></button>
+  <div style="height:11px;"></div>
+  <div class="rrow">
+    <button class="rbtn r0" onclick="rateV(0)">✕<span>Bilmedim</span></button>
+    <button class="rbtn" onclick="rateV(1)">△<span>Zor</span></button>
+    <button class="rbtn r2" onclick="rateV(2)">✓<span>Bildim!</span></button>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div class="scr" id="scr-quiz">
+  <div class="ptitle">Quiz</div>
+  <div class="psub" id="quizModeSub">// AKILLI QUIZ — YENİ + ESKİ KELİMELER</div>
+  <div class="qhdr">
+    <span class="qlbl">SORU <span id="qI">1</span>/<span id="qT">10</span></span>
+    <span class="qlbl" style="color:var(--grn)">✓ <span id="qSc">0</span> &nbsp; 📚 <span id="qOldLbl" style="color:var(--pur)">0 eski</span></span>
+  </div>
+  <div class="qbox">
+    <div class="qtype" id="qType">TÜRKÇE ANLAMI?</div>
+    <div style="display:flex;align-items:center;gap:9px;">
+      <div class="qtext" id="qText">...</div>
+      <button class="qspk" onclick="spk(document.getElementById('qText').textContent)">🔊</button>
+    </div>
+    <div class="qsub" id="qSub"></div>
+  </div>
+  <div class="ogrid" id="ogrid"></div>
+  <div class="qfb" id="qFb"></div>
+  <button class="nqbtn" id="nqBtn" onclick="nextQ()">SONRAKI →</button>
+</div>
+
+<!-- ===== MATCHING GAME ===== -->
+<div class="scr" id="scr-match">
+  <div class="ptitle">Eşleştirme Oyunu</div>
+  <div class="psub">// 5 ALMANCA — 5 TÜRKÇE — EŞLEŞTİR</div>
+  <div class="mgame-hdr">
+    <span class="mgame-score">✓ <span id="mMatched">0</span>/5 &nbsp; ✗ <span id="mWrong">0</span></span>
+    <span class="mgame-timer">⏱ <span id="mTimer">0</span>s</span>
+  </div>
+  <div class="mgame" id="mgame">
+    <div class="mcols">
+      <div class="mcol" id="mDeCol"></div>
+      <div class="mcol" id="mTrCol"></div>
+    </div>
+  </div>
+  <div class="mresult" id="mResult"></div>
+  <button class="mnew-btn" id="mNewBtn" onclick="newMatch()">🔄 YENİ TUR</button>
+</div>
+
+<!-- ===== GRAMMAR ===== -->
+<div class="scr" id="scr-grammar">
+  <div class="ptitle">Gramer Kursu</div>
+  <div class="psub" id="gramSub">// HAFTALIK AÇILAN İÇERİK</div>
+  <div class="gtabs" id="gtabs"></div>
+  <div id="gramContent"></div>
+</div>
+
+<!-- ===== PHRASES ===== -->
+<div class="scr" id="scr-phrases">
+  <div class="ptitle">Günlük Kalıplar</div>
+  <div class="psub">// 🔊 TIKLA — SESLİ DİNLE</div>
+  <div id="phrasesContent"></div>
+</div>
+
+<!-- ===== SENTENCES ===== -->
+<div class="scr" id="scr-sentences">
+  <div class="ptitle">Cümle Kurma</div>
+  <div class="psub">// TEMEL CÜMLELER + 🔊 SESLİ OKUMA</div>
+  <div id="sentContent"></div>
+</div>
+
+<!-- ===== EXPORT ===== -->
+<div class="scr" id="scr-export">
+  <div class="ptitle">Çıktı Al</div>
+  <div class="psub">// YAZDIR VEYA PDF OLARAK KAYDET</div>
+  <div class="print-section">
+    <h3>📄 NE YAZDIRALIM?</h3>
+    <div class="print-grid">
+      <button class="pbtn" onclick="printToday()"><div class="pi">📅</div><div class="pt">Bugünkü Kelimeler</div><div class="ps">Bugün öğrendiğin</div></button>
+      <button class="pbtn" onclick="printAll()"><div class="pi">📚</div><div class="pt">Tüm Öğrendiklerim</div><div class="ps">Şimdiye kadar</div></button>
+      <button class="pbtn" onclick="printGrammar()"><div class="pi">📐</div><div class="pt">Gramer Sayfası</div><div class="ps">Tüm kurallar</div></button>
+      <button class="pbtn" onclick="printPhrases()"><div class="pi">💬</div><div class="pt">Kalıplar</div><div class="ps">Tüm ifadeler</div></button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:10px;">
+    <div style="font-family:var(--mono);font-size:.65rem;color:var(--mt);letter-spacing:.08em;margin-bottom:8px;">💡 NASIL KULLANILIR?</div>
+    <div style="font-size:.8rem;color:var(--mt);line-height:1.6;">
+      Butona bas → tarayıcının yazdır penceresi açılır.<br>
+      <strong style="color:var(--ac)">PDF olarak kaydetmek için:</strong> Yazıcı olarak "PDF'e Kaydet" seç.<br>
+      iPhone'da: Paylaş → "PDF Oluştur"
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROGRESS ===== -->
+<div class="scr" id="scr-progress">
+  <div class="ptitle">6 Aylık B1 Planı</div>
+  <div class="psub">// GÜNDE 30 DK — 6 AYDA B1</div>
+  <div id="progressContent"></div>
+</div>
+
+</div><!-- /app -->
+
+<nav class="bnav">
+  <button class="nb on" onclick="go('home')"><span class="ni">🏠</span>ANA</button>
+  <button class="nb" onclick="go('vocab')"><span class="ni">🔤</span>KELİME</button>
+  <button class="nb" onclick="go('quiz')"><span class="ni">⚡</span>QUIZ</button>
+  <button class="nb" onclick="go('match')"><span class="ni">🎮</span>EŞLEŞ</button>
+  <button class="nb" onclick="go('grammar')"><span class="ni">📐</span>GRAMER</button>
+  <button class="nb" onclick="go('phrases')"><span class="ni">💬</span>KALIP</button>
+  <button class="nb" onclick="go('export')"><span class="ni">🖨️</span>ÇIKTI</button>
+  <button class="nb" onclick="go('progress')"><span class="ni">📊</span>PLAN</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// VOCAB DATA — 200 kelime, 20 gün
+// ============================================================
+const VOCAB = [
+  {de:"Hallo",art:"",tr:"Merhaba",ex:"Hallo! Wie heißen Sie? — Merhaba, adınız ne?",day:1},
+  {de:"Guten Morgen",art:"",tr:"Günaydın",ex:"Guten Morgen! Wie geht es Ihnen? — Günaydın, nasılsınız?",day:1},
+  {de:"Danke schön",art:"",tr:"Çok teşekkürler",ex:"Danke schön für Ihre Hilfe! — Yardımınız için çok teşekkürler!",day:1},
+  {de:"Bitte",art:"",tr:"Lütfen / Rica ederim",ex:"Bitte kommen Sie herein. — Lütfen içeri girin.",day:1},
+  {de:"Entschuldigung",art:"",tr:"Özür dilerim",ex:"Entschuldigung, wo ist der Bahnhof? — Pardon, tren garı nerede?",day:1},
+  {de:"Ja",art:"",tr:"Evet",ex:"Ja, das ist richtig. — Evet, bu doğru.",day:1},
+  {de:"Nein",art:"",tr:"Hayır",ex:"Nein, das stimmt nicht. — Hayır, bu doğru değil.",day:1},
+  {de:"Auf Wiedersehen",art:"",tr:"Güle güle / Hoşça kalın",ex:"Auf Wiedersehen! Bis morgen! — Hoşça kalın, yarına!",day:1},
+  {de:"Wie geht es Ihnen?",art:"",tr:"Nasılsınız? (resmi)",ex:"Guten Morgen! Wie geht es Ihnen? — Günaydın, nasılsınız?",day:1},
+  {de:"Sehr gut",art:"",tr:"Çok iyi",ex:"Mir geht es sehr gut, danke! — Çok iyiyim, teşekkürler!",day:1},
+  {de:"Name",art:"der",tr:"İsim",ex:"Wie ist Ihr Name? — Adınız nedir?",day:2},
+  {de:"Beruf",art:"der",tr:"Meslek",ex:"Was ist Ihr Beruf? — Mesleğiniz nedir?",day:2},
+  {de:"Adresse",art:"die",tr:"Adres",ex:"Wie ist Ihre Adresse? — Adresiniz nedir?",day:2},
+  {de:"Telefon",art:"das",tr:"Telefon",ex:"Wie ist Ihre Telefonnummer? — Telefon numaranız nedir?",day:2},
+  {de:"E-Mail",art:"die",tr:"E-posta",ex:"Schicken Sie mir eine E-Mail. — Bana e-posta gönderin.",day:2},
+  {de:"Nationalität",art:"die",tr:"Milliyet",ex:"Meine Nationalität ist türkisch. — Uyrugum Türk.",day:2},
+  {de:"Land",art:"das",tr:"Ülke",ex:"Aus welchem Land kommen Sie? — Hangi ülkedensiniz?",day:2},
+  {de:"Sprache",art:"die",tr:"Dil",ex:"Welche Sprache sprechen Sie? — Hangi dili konuşuyorsunuz?",day:2},
+  {de:"Stadt",art:"die",tr:"Şehir",ex:"Ich wohne in der Stadt Berlin. — Berlin şehrinde oturuyorum.",day:2},
+  {de:"Alter",art:"das",tr:"Yaş",ex:"Wie alt sind Sie? — Kaç yaşındasınız?",day:2},
+  {de:"heute",art:"",tr:"bugün",ex:"Heute habe ich viel zu tun. — Bugün çok işim var.",day:3},
+  {de:"morgen",art:"",tr:"yarın",ex:"Morgen komme ich pünktlich. — Yarın zamanında geliyorum.",day:3},
+  {de:"gestern",art:"",tr:"dün",ex:"Gestern war ich sehr müde. — Dün çok yorgundum.",day:3},
+  {de:"jetzt",art:"",tr:"şimdi",ex:"Ich komme jetzt. — Şimdi geliyorum.",day:3},
+  {de:"Woche",art:"die",tr:"Hafta",ex:"Diese Woche bin ich beschäftigt. — Bu hafta meşgulüm.",day:3},
+  {de:"Monat",art:"der",tr:"Ay",ex:"Nächsten Monat fange ich an. — Gelecek ay başlıyorum.",day:3},
+  {de:"Jahr",art:"das",tr:"Yıl",ex:"Dieses Jahr lerne ich Deutsch. — Bu yıl Almanca öğreniyorum.",day:3},
+  {de:"Uhr",art:"die",tr:"Saat",ex:"Wie viel Uhr ist es? — Saat kaç?",day:3},
+  {de:"früh",art:"",tr:"erken",ex:"Ich stehe früh auf. — Erken kalkıyorum.",day:3},
+  {de:"spät",art:"",tr:"geç",ex:"Es ist schon sehr spät. — Artık çok geç.",day:3},
+  {de:"Familie",art:"die",tr:"Aile",ex:"Meine Familie ist in der Türkei. — Ailem Türkiye'de.",day:4},
+  {de:"Vater",art:"der",tr:"Baba",ex:"Mein Vater ist Ingenieur. — Babam mühendis.",day:4},
+  {de:"Mutter",art:"die",tr:"Anne",ex:"Meine Mutter kommt morgen. — Annem yarın geliyor.",day:4},
+  {de:"Bruder",art:"der",tr:"Erkek kardeş",ex:"Ich habe zwei Brüder. — İki erkek kardeşim var.",day:4},
+  {de:"Schwester",art:"die",tr:"Kız kardeş",ex:"Meine Schwester wohnt in Berlin. — Kız kardeşim Berlin'de.",day:4},
+  {de:"Kind",art:"das",tr:"Çocuk",ex:"Das Kind spielt draußen. — Çocuk dışarıda oynuyor.",day:4},
+  {de:"Mann",art:"der",tr:"Koca / Erkek",ex:"Das ist mein Mann. — Bu benim kocam.",day:4},
+  {de:"Frau",art:"die",tr:"Eş / Kadın",ex:"Meine Frau heißt Ayşe. — Eşimin adı Ayşe.",day:4},
+  {de:"Eltern",art:"die",tr:"Ebeveynler",ex:"Meine Eltern leben in Istanbul. — Ebeveynlerim İstanbul'da.",day:4},
+  {de:"Freund",art:"der",tr:"Arkadaş / Sevgili (erkek)",ex:"Mein Freund kommt heute. — Arkadaşım bugün geliyor.",day:4},
+  {de:"Wohnung",art:"die",tr:"Daire",ex:"Ich suche eine Wohnung. — Daire arıyorum.",day:5},
+  {de:"Haus",art:"das",tr:"Ev",ex:"Das Haus ist groß. — Ev büyük.",day:5},
+  {de:"Zimmer",art:"das",tr:"Oda",ex:"Das Zimmer hat zwei Fenster. — Odanın iki penceresi var.",day:5},
+  {de:"Miete",art:"die",tr:"Kira",ex:"Die Miete ist sehr teuer. — Kira çok pahalı.",day:5},
+  {de:"Schlüssel",art:"der",tr:"Anahtar",ex:"Wo ist der Schlüssel? — Anahtar nerede?",day:5},
+  {de:"Etage",art:"die",tr:"Kat",ex:"Ich wohne im dritten Etage. — Üçüncü katta oturuyorum.",day:5},
+  {de:"Heizung",art:"die",tr:"Kalorifer",ex:"Die Heizung funktioniert nicht. — Kalorifer çalışmıyor.",day:5},
+  {de:"Strom",art:"der",tr:"Elektrik",ex:"Der Strom ist ausgefallen. — Elektrik kesildi.",day:5},
+  {de:"Nachbar",art:"der",tr:"Komşu",ex:"Mein Nachbar ist sehr nett. — Komşum çok nazik.",day:5},
+  {de:"Aufzug",art:"der",tr:"Asansör",ex:"Der Aufzug ist kaputt. — Asansör bozuk.",day:5},
+  {de:"Arbeit",art:"die",tr:"İş",ex:"Die Arbeit beginnt um neun Uhr. — İş saat dokuzda başlıyor.",day:6},
+  {de:"Büro",art:"das",tr:"Ofis",ex:"Ich gehe ins Büro. — Ofise gidiyorum.",day:6},
+  {de:"Chef",art:"der",tr:"Patron / Amir",ex:"Mein Chef ist sehr streng. — Amirim çok katı.",day:6},
+  {de:"Kollege",art:"der",tr:"İş arkadaşı",ex:"Mein Kollege hilft mir. — İş arkadaşım bana yardım ediyor.",day:6},
+  {de:"Termin",art:"der",tr:"Randevu",ex:"Ich habe einen Termin um 14 Uhr. — Saat 14'te randevum var.",day:6},
+  {de:"Besprechung",art:"die",tr:"Toplantı",ex:"Wann beginnt die Besprechung? — Toplantı ne zaman başlıyor?",day:6},
+  {de:"Gehalt",art:"das",tr:"Maaş",ex:"Das Gehalt kommt am Ersten. — Maaş ayın birinde geliyor.",day:6},
+  {de:"Urlaub",art:"der",tr:"Tatil / İzin",ex:"Ich nehme nächste Woche Urlaub. — Gelecek hafta izin alıyorum.",day:6},
+  {de:"Aufgabe",art:"die",tr:"Görev",ex:"Was ist meine Aufgabe? — Görevim nedir?",day:6},
+  {de:"Projekt",art:"das",tr:"Proje",ex:"Das Projekt läuft gut. — Proje iyi gidiyor.",day:6},
+  {de:"Bahnhof",art:"der",tr:"Tren garı",ex:"Wo ist der Hauptbahnhof? — Ana tren garı nerede?",day:7},
+  {de:"U-Bahn",art:"die",tr:"Metro",ex:"Die U-Bahn kommt in 3 Minuten. — Metro 3 dakikada geliyor.",day:7},
+  {de:"Bus",art:"der",tr:"Otobüs",ex:"Der Bus Nummer 100 fährt hier. — 100 numaralı otobüs buradan geçiyor.",day:7},
+  {de:"Zug",art:"der",tr:"Tren",ex:"Der Zug hat Verspätung. — Tren rötarlı.",day:7},
+  {de:"Flughafen",art:"der",tr:"Havalimanı",ex:"Der Flughafen ist weit. — Havalimanı uzakta.",day:7},
+  {de:"Ticket",art:"das",tr:"Bilet",ex:"Wo kann ich ein Ticket kaufen? — Bilet nereden alabilirim?",day:7},
+  {de:"Haltestelle",art:"die",tr:"Durak",ex:"Die nächste Haltestelle bitte. — Bir sonraki durak lütfen.",day:7},
+  {de:"Verspätung",art:"die",tr:"Gecikme",ex:"Es gibt eine Verspätung von 10 Minuten. — 10 dakika gecikme var.",day:7},
+  {de:"links",art:"",tr:"sol / sola",ex:"Biegen Sie links ab. — Soldan dönün.",day:7},
+  {de:"rechts",art:"",tr:"sağ / sağa",ex:"Das Büro ist rechts. — Ofis sağda.",day:7},
+  {de:"Geld",art:"das",tr:"Para",ex:"Ich habe kein Geld dabei. — Yanımda para yok.",day:8},
+  {de:"Euro",art:"der",tr:"Euro",ex:"Das kostet zwanzig Euro. — Bu yirmi Euro.",day:8},
+  {de:"kaufen",art:"",tr:"satın almak",ex:"Ich möchte das kaufen. — Bunu satın almak istiyorum.",day:8},
+  {de:"Supermarkt",art:"der",tr:"Süpermarket",ex:"Wo ist der nächste Supermarkt? — En yakın süpermarket nerede?",day:8},
+  {de:"Rechnung",art:"die",tr:"Hesap / Fatura",ex:"Die Rechnung bitte! — Hesabı lütfen!",day:8},
+  {de:"zahlen",art:"",tr:"ödemek",ex:"Ich möchte bar zahlen. — Nakit ödemek istiyorum.",day:8},
+  {de:"teuer",art:"",tr:"pahalı",ex:"Das ist zu teuer für mich. — Bu benim için çok pahalı.",day:8},
+  {de:"billig",art:"",tr:"ucuz",ex:"Gibt es etwas Billigeres? — Daha ucuz bir şey var mı?",day:8},
+  {de:"Rabatt",art:"der",tr:"İndirim",ex:"Gibt es einen Rabatt? — İndirim var mı?",day:8},
+  {de:"Kasse",art:"die",tr:"Kasa",ex:"Wo ist die Kasse? — Kasa nerede?",day:8},
+  {de:"Arzt",art:"der",tr:"Doktor",ex:"Ich brauche dringend einen Arzt. — Acilen doktora ihtiyacım var.",day:9},
+  {de:"Krankenhaus",art:"das",tr:"Hastane",ex:"Bringen Sie mich ins Krankenhaus. — Beni hastaneye götürün.",day:9},
+  {de:"Apotheke",art:"die",tr:"Eczane",ex:"Wo ist die nächste Apotheke? — En yakın eczane nerede?",day:9},
+  {de:"Schmerz",art:"der",tr:"Ağrı",ex:"Ich habe starke Schmerzen. — Çok şiddetli ağrım var.",day:9},
+  {de:"Fieber",art:"das",tr:"Ateş (hastalık)",ex:"Ich habe hohes Fieber. — Yüksek ateşim var.",day:9},
+  {de:"Krankenkasse",art:"die",tr:"Sağlık sigortası",ex:"Haben Sie eine Krankenkasse? — Sağlık sigortanız var mı?",day:9},
+  {de:"Rezept",art:"das",tr:"Reçete",ex:"Der Arzt hat mir ein Rezept gegeben. — Doktor bana reçete verdi.",day:9},
+  {de:"krank",art:"",tr:"hasta",ex:"Ich bin krank und kann nicht kommen. — Hastayım ve gelemiyorum.",day:9},
+  {de:"gesund",art:"",tr:"sağlıklı",ex:"Ich bin wieder gesund. — Yeniden sağlıklıyım.",day:9},
+  {de:"Notaufnahme",art:"die",tr:"Acil servis",ex:"Wo ist die Notaufnahme? — Acil servis nerede?",day:9},
+  {de:"Essen",art:"das",tr:"Yemek",ex:"Das Essen ist sehr lecker. — Yemek çok lezzetli.",day:10},
+  {de:"Kaffee",art:"der",tr:"Kahve",ex:"Einen Kaffee bitte. — Bir kahve lütfen.",day:10},
+  {de:"Wasser",art:"das",tr:"Su",ex:"Ein Glas Wasser bitte. — Bir bardak su lütfen.",day:10},
+  {de:"Brot",art:"das",tr:"Ekmek",ex:"Das Brot ist frisch. — Ekmek taze.",day:10},
+  {de:"Fleisch",art:"das",tr:"Et",ex:"Ich esse kein Fleisch. — Et yemiyorum.",day:10},
+  {de:"lecker",art:"",tr:"lezzetli",ex:"Das schmeckt sehr lecker! — Bu çok lezzetli!",day:10},
+  {de:"bestellen",art:"",tr:"sipariş vermek",ex:"Ich möchte bestellen. — Sipariş vermek istiyorum.",day:10},
+  {de:"Restaurant",art:"das",tr:"Restoran",ex:"Kennen Sie ein gutes Restaurant? — İyi bir restoran biliyor musunuz?",day:10},
+  {de:"Frühstück",art:"das",tr:"Kahvaltı",ex:"Das Frühstück ist von 7 bis 10. — Kahvaltı 7'den 10'a kadar.",day:10},
+  {de:"Mittagessen",art:"das",tr:"Öğle yemeği",ex:"Wann ist Mittagessen? — Öğle yemeği ne zaman?",day:10},
+  {de:"können",art:"",tr:"yapabilmek",ex:"Können Sie mir helfen? — Bana yardım edebilir misiniz?",day:11},
+  {de:"müssen",art:"",tr:"zorunda olmak",ex:"Ich muss jetzt gehen. — Şimdi gitmem gerekiyor.",day:11},
+  {de:"wollen",art:"",tr:"istemek",ex:"Ich will Deutsch lernen. — Almanca öğrenmek istiyorum.",day:11},
+  {de:"sollen",art:"",tr:"-meli (görev)",ex:"Sie sollen um 9 Uhr da sein. — Saat 9'da orada olmalısınız.",day:11},
+  {de:"dürfen",art:"",tr:"izni olmak",ex:"Darf ich hier rauchen? — Burada sigara içebilir miyim?",day:11},
+  {de:"möchten",art:"",tr:"isterim (nazik)",ex:"Ich möchte ein Zimmer reservieren. — Bir oda rezerve etmek istiyorum.",day:11},
+  {de:"arbeiten",art:"",tr:"çalışmak",ex:"Ich arbeite seit drei Jahren hier. — Üç yıldır burada çalışıyorum.",day:11},
+  {de:"wohnen",art:"",tr:"oturmak",ex:"Ich wohne in München. — Münih'te oturuyorum.",day:11},
+  {de:"sprechen",art:"",tr:"konuşmak",ex:"Sprechen Sie Deutsch? — Almanca konuşuyor musunuz?",day:11},
+  {de:"verstehen",art:"",tr:"anlamak",ex:"Ich verstehe Sie nicht. — Sizi anlamıyorum.",day:11},
+  {de:"gut",art:"",tr:"iyi",ex:"Das ist sehr gut! — Bu çok iyi!",day:12},
+  {de:"schlecht",art:"",tr:"kötü",ex:"Das Wetter ist schlecht. — Hava kötü.",day:12},
+  {de:"groß",art:"",tr:"büyük",ex:"Deutschland ist ein großes Land. — Almanya büyük bir ülke.",day:12},
+  {de:"klein",art:"",tr:"küçük",ex:"Die Wohnung ist leider sehr klein. — Daire maalesef çok küçük.",day:12},
+  {de:"wichtig",art:"",tr:"önemli",ex:"Das ist sehr wichtig für mich. — Bu benim için çok önemli.",day:12},
+  {de:"schwierig",art:"",tr:"zor",ex:"Deutsch ist schwierig, aber machbar. — Almanca zor ama yapılabilir.",day:12},
+  {de:"einfach",art:"",tr:"kolay",ex:"Das ist ganz einfach. — Bu oldukça basit.",day:12},
+  {de:"möglich",art:"",tr:"mümkün",ex:"Ist das heute möglich? — Bu bugün mümkün mü?",day:12},
+  {de:"pünktlich",art:"",tr:"dakik",ex:"In Deutschland muss man pünktlich sein. — Almanya'da dakik olmak gerekir.",day:12},
+  {de:"freundlich",art:"",tr:"arkadaş canlısı",ex:"Das Team ist sehr freundlich. — Ekip çok arkadaş canlısı.",day:12},
+  {de:"Bewerbung",art:"die",tr:"İş başvurusu",ex:"Ich schreibe eine Bewerbung. — İş başvurusu yazıyorum.",day:13},
+  {de:"Lebenslauf",art:"der",tr:"Özgeçmiş / CV",ex:"Bitte schicken Sie uns Ihren Lebenslauf. — Lütfen CV'nizi gönderin.",day:13},
+  {de:"Vorstellungsgespräch",art:"das",tr:"İş görüşmesi",ex:"Morgen habe ich ein Vorstellungsgespräch. — Yarın iş görüşmem var.",day:13},
+  {de:"Erfahrung",art:"die",tr:"Deneyim",ex:"Ich habe fünf Jahre Erfahrung. — Beş yıllık deneyimim var.",day:13},
+  {de:"Ausbildung",art:"die",tr:"Meslek eğitimi",ex:"Meine Ausbildung ist abgeschlossen. — Eğitimim tamamlandı.",day:13},
+  {de:"Vertrag",art:"der",tr:"Sözleşme",ex:"Ich habe den Vertrag unterschrieben. — Sözleşmeyi imzaladım.",day:13},
+  {de:"Probezeit",art:"die",tr:"Deneme süresi",ex:"Die Probezeit dauert drei Monate. — Deneme süresi üç ay.",day:13},
+  {de:"Vollzeit",art:"",tr:"Tam zamanlı",ex:"Ich arbeite in Vollzeit. — Tam zamanlı çalışıyorum.",day:13},
+  {de:"Kündigung",art:"die",tr:"İşten ayrılma",ex:"Ich habe die Kündigung erhalten. — İşten çıkarıldım.",day:13},
+  {de:"Zeugnis",art:"das",tr:"Çalışma belgesi / İbra",ex:"Bitte geben Sie mir ein Zeugnis. — Lütfen bana çalışma belgesi verin.",day:13},
+  {de:"Behörde",art:"die",tr:"Resmi kurum",ex:"Ich muss zur Behörde gehen. — Resmi kuruma gitmem gerekiyor.",day:14},
+  {de:"Anmeldung",art:"die",tr:"Adres tescili",ex:"Ich brauche eine Anmeldung. — Adres tesciline ihtiyacım var.",day:14},
+  {de:"Ausweis",art:"der",tr:"Kimlik",ex:"Zeigen Sie bitte Ihren Ausweis. — Lütfen kimliğinizi gösterin.",day:14},
+  {de:"Antrag",art:"der",tr:"Başvuru formu",ex:"Ich stelle einen Antrag. — Başvuru yapıyorum.",day:14},
+  {de:"Formular",art:"das",tr:"Form",ex:"Bitte füllen Sie das Formular aus. — Lütfen formu doldurun.",day:14},
+  {de:"Versicherung",art:"die",tr:"Sigorta",ex:"Ich brauche eine Versicherung. — Sigortaya ihtiyacım var.",day:14},
+  {de:"Konto",art:"das",tr:"Banka hesabı",ex:"Ich möchte ein Konto eröffnen. — Hesap açmak istiyorum.",day:14},
+  {de:"Überweisung",art:"die",tr:"Havale",ex:"Ich mache eine Überweisung. — Havale yapıyorum.",day:14},
+  {de:"Steuern",art:"die",tr:"Vergiler",ex:"Ich muss Steuern zahlen. — Vergi ödemem gerekiyor.",day:14},
+  {de:"Aufenthaltserlaubnis",art:"die",tr:"İkamet izni",ex:"Meine Aufenthaltserlaubnis ist abgelaufen. — İkamet iznim sona erdi.",day:14},
+  {de:"weil",art:"",tr:"çünkü",ex:"Ich lerne Deutsch, weil ich in Berlin arbeite. — Almanca öğreniyorum çünkü Berlin'de çalışıyorum.",day:15},
+  {de:"obwohl",art:"",tr:"-e rağmen",ex:"Obwohl es schwer ist, mache ich weiter. — Zor olmasına rağmen devam ediyorum.",day:15},
+  {de:"wenn",art:"",tr:"eğer / -ince",ex:"Wenn ich Zeit habe, komme ich. — Zamanım olursa gelirim.",day:15},
+  {de:"damit",art:"",tr:"-mek için (amaç)",ex:"Ich lerne Deutsch, damit ich arbeiten kann. — Çalışabilmek için Almanca öğreniyorum.",day:15},
+  {de:"deshalb",art:"",tr:"bu yüzden",ex:"Es regnet, deshalb nehme ich den Bus. — Yağmur yağıyor, bu yüzden otobüs alıyorum.",day:15},
+  {de:"trotzdem",art:"",tr:"yine de",ex:"Es war schwer, trotzdem habe ich es geschafft. — Zordu, yine de başardım.",day:15},
+  {de:"außerdem",art:"",tr:"ayrıca",ex:"Ich spreche Englisch, außerdem lerne ich Deutsch. — İngilizce konuşuyorum, ayrıca Almanca öğreniyorum.",day:15},
+  {de:"leider",art:"",tr:"maalesef",ex:"Das geht leider nicht. — Bu maalesef olmuyor.",day:15},
+  {de:"zuerst",art:"",tr:"önce",ex:"Zuerst erkläre ich das Projekt. — Önce projeyi açıklıyorum.",day:15},
+  {de:"schließlich",art:"",tr:"sonunda",ex:"Schließlich habe ich die Prüfung bestanden. — Sonunda sınavı geçtim.",day:15},
+  {de:"Bericht",art:"der",tr:"Rapor",ex:"Können Sie den Bericht schicken? — Raporu gönderebilir misiniz?",day:16},
+  {de:"Frist",art:"die",tr:"Son tarih",ex:"Die Frist ist nächsten Freitag. — Son tarih gelecek Cuma.",day:16},
+  {de:"Videokonferenz",art:"die",tr:"Video toplantı",ex:"Wann ist die Videokonferenz? — Video toplantı ne zaman?",day:16},
+  {de:"Präsentation",art:"die",tr:"Sunum",ex:"Ich halte morgen eine Präsentation. — Yarın sunum yapıyorum.",day:16},
+  {de:"Passwort",art:"das",tr:"Şifre",ex:"Ich habe mein Passwort vergessen. — Şifremi unuttum.",day:16},
+  {de:"speichern",art:"",tr:"kaydetmek",ex:"Vergessen Sie nicht zu speichern! — Kaydetmeyi unutmayın!",day:16},
+  {de:"herunterladen",art:"",tr:"indirmek",ex:"Bitte laden Sie die Datei herunter. — Lütfen dosyayı indirin.",day:16},
+  {de:"Computer",art:"der",tr:"Bilgisayar",ex:"Der Computer ist abgestürzt. — Bilgisayar çöktü.",day:16},
+  {de:"Handy",art:"das",tr:"Cep telefonu",ex:"Mein Handy hat keinen Akku. — Telefonum şarjı bitti.",day:16},
+  {de:"Internet",art:"das",tr:"İnternet",ex:"Das Internet ist sehr langsam. — İnternet çok yavaş.",day:16},
+  {de:"froh",art:"",tr:"mutlu",ex:"Ich bin sehr froh, hier zu sein. — Burada olmak beni çok mutlu ediyor.",day:17},
+  {de:"traurig",art:"",tr:"üzgün",ex:"Ich bin heute sehr traurig. — Bugün çok üzgünüm.",day:17},
+  {de:"nervös",art:"",tr:"gergin",ex:"Ich bin vor dem Gespräch sehr nervös. — Görüşmeden önce çok gerginim.",day:17},
+  {de:"müde",art:"",tr:"yorgun",ex:"Ich bin nach der Arbeit immer müde. — İşten sonra her zaman yorgunum.",day:17},
+  {de:"zufrieden",art:"",tr:"memnun",ex:"Ich bin mit meiner Arbeit zufrieden. — İşimden memnunum.",day:17},
+  {de:"zuverlässig",art:"",tr:"güvenilir",ex:"Er ist ein sehr zuverlässiger Kollege. — Çok güvenilir bir iş arkadaşı.",day:17},
+  {de:"fleißig",art:"",tr:"çalışkan",ex:"Sie ist sehr fleißig und motiviert. — Çok çalışkan ve motive.",day:17},
+  {de:"höflich",art:"",tr:"kibar",ex:"Bitte bleiben Sie höflich. — Lütfen kibar olun.",day:17},
+  {de:"aufgeregt",art:"",tr:"heyecanlı",ex:"Ich bin sehr aufgeregt wegen des neuen Jobs. — Yeni iş için çok heyecanlıyım.",day:17},
+  {de:"ruhig",art:"",tr:"sakin",ex:"Bitte bleiben Sie ruhig. — Lütfen sakin kalın.",day:17},
+  {de:"Lösung",art:"die",tr:"Çözüm",ex:"Wir brauchen eine Lösung. — Bir çözüme ihtiyacımız var.",day:18},
+  {de:"Problem",art:"das",tr:"Problem",ex:"Ich habe ein Problem. — Bir problemim var.",day:18},
+  {de:"Entscheidung",art:"die",tr:"Karar",ex:"Das ist meine Entscheidung. — Bu benim kararım.",day:18},
+  {de:"Ergebnis",art:"das",tr:"Sonuç",ex:"Was ist das Ergebnis? — Sonuç nedir?",day:18},
+  {de:"Möglichkeit",art:"die",tr:"İmkân",ex:"Gibt es eine andere Möglichkeit? — Başka bir imkân var mı?",day:18},
+  {de:"Vorschlag",art:"der",tr:"Öneri",ex:"Haben Sie einen Vorschlag? — Bir öneriniz var mı?",day:18},
+  {de:"Frage",art:"die",tr:"Soru",ex:"Ich habe eine wichtige Frage. — Önemli bir sorum var.",day:18},
+  {de:"Antwort",art:"die",tr:"Cevap",ex:"Ich brauche Ihre Antwort bis morgen. — Yarına kadar cevabınıza ihtiyacım var.",day:18},
+  {de:"Verantwortung",art:"die",tr:"Sorumluluk",ex:"Das ist meine Verantwortung. — Bu benim sorumluluğum.",day:18},
+  {de:"Verständnis",art:"das",tr:"Anlayış",ex:"Danke für Ihr Verständnis. — Anlayışınız için teşekkürler.",day:18},
+  {de:"Wetter",art:"das",tr:"Hava durumu",ex:"Das Wetter ist heute schön. — Bugün hava güzel.",day:19},
+  {de:"kalt",art:"",tr:"soğuk",ex:"Es ist sehr kalt heute. — Bugün çok soğuk.",day:19},
+  {de:"warm",art:"",tr:"sıcak / ılık",ex:"Das Wasser ist warm. — Su ılık.",day:19},
+  {de:"Regen",art:"der",tr:"Yağmur",ex:"Es gibt heute Regen. — Bugün yağmur var.",day:19},
+  {de:"Schnee",art:"der",tr:"Kar",ex:"Es schneit draußen. — Dışarıda kar yağıyor.",day:19},
+  {de:"Natur",art:"die",tr:"Doğa",ex:"Die Natur hier ist wunderschön. — Buradaki doğa muhteşem.",day:19},
+  {de:"Park",art:"der",tr:"Park",ex:"Ich gehe in den Park spazieren. — Parkta yürüyüşe çıkıyorum.",day:19},
+  {de:"Berg",art:"der",tr:"Dağ",ex:"Die Berge in Bayern sind schön. — Bavyera'daki dağlar güzel.",day:19},
+  {de:"See",art:"der",tr:"Göl",ex:"Der See ist sehr klar. — Göl çok berrak.",day:19},
+  {de:"Meer",art:"das",tr:"Deniz",ex:"Ich vermisse das Meer. — Denizi özlüyorum.",day:19},
+  {de:"herzlich willkommen",art:"",tr:"Hoş geldiniz",ex:"Herzlich willkommen in unserem Team! — Ekibimize hoş geldiniz!",day:20},
+  {de:"selbstverständlich",art:"",tr:"tabii ki",ex:"Selbstverständlich helfe ich Ihnen. — Tabii ki yardım ederim.",day:20},
+  {de:"Es tut mir leid",art:"",tr:"Özür dilerim",ex:"Es tut mir leid, das war mein Fehler. — Özür dilerim, bu benim hatam.",day:20},
+  {de:"Keine Sorge",art:"",tr:"Merak etme",ex:"Keine Sorge, wir schaffen das. — Merak etme, bunu başaracağız.",day:20},
+  {de:"Alles klar",art:"",tr:"Tamam / Anlaşıldı",ex:"Alles klar, ich mache das sofort. — Tamam, bunu hemen yapıyorum.",day:20},
+  {de:"Ich bin einverstanden",art:"",tr:"Katılıyorum",ex:"Ich bin einverstanden mit Ihrem Vorschlag. — Önerinize katılıyorum.",day:20},
+  {de:"Das klingt gut",art:"",tr:"Kulağa iyi geliyor",ex:"Das klingt sehr gut! Wann fangen wir an? — Çok iyi geliyor! Ne zaman başlıyoruz?",day:20},
+  {de:"viel Erfolg",art:"",tr:"Bol başarılar",ex:"Viel Erfolg bei Ihrer neuen Arbeit! — Yeni işinizde bol başarılar!",day:20},
+  {de:"auf Wiedersehen",art:"",tr:"Güle güle",ex:"Auf Wiedersehen! Bis nächste Woche! — Güle güle, haftaya görüşürüz!",day:20},
+  {de:"viel Spaß",art:"",tr:"İyi eğlenceler",ex:"Viel Spaß bei der Party! — Partide iyi eğlenceler!",day:20},
+];
+
+// ============================================================
+// GRAMMAR — weekly unlock system
+// week 1: A1 basics (days 1-7)
+// week 2: A1 completion (days 8-14)
+// week 3: A2 start (days 15-21)
+// week 4+: A2/B1
+// ============================================================
+const GRAM_TABS = [
+  {id:'ga', label:'ARTİKELLER', week:1},
+  {id:'gp', label:'ZAMİRLER', week:1},
+  {id:'gsv', label:'sein/haben', week:1},
+  {id:'gv', label:'FİİL ÇEKİMİ', week:2},
+  {id:'gs', label:'CÜMLE YAPISI', week:2},
+  {id:'gk', label:'KASUS', week:3},
+  {id:'gm', label:'MODAL', week:3},
+  {id:'gperf', label:'GEÇMİŞ ZAMAN', week:4},
+  {id:'gbag', label:'BAĞLAÇLAR', week:4},
+  {id:'gtell', label:'TELAFFUZ', week:1},
+];
+
+const GRAM_CONTENT = {
+  ga:`<div class="gblock"><h3>ARTİKELLER <button class="spi" onclick="spk('der die das')">🔊</button></h3><p>Her Almanca ismin bir cinsiyeti var. Artikeli kelimeyle birlikte ezberlemelisin!</p><table class="gt"><tr><th>Cinsiyet</th><th>Belirli</th><th>Belirsiz</th><th>Olumsuz</th><th>Örnek</th></tr><tr><td>Maskulin</td><td class="de">der</td><td class="de">ein</td><td class="de">kein</td><td><span class="de">der Mann</span> <button class="spi" onclick="spk('der Mann')">🔊</button></td></tr><tr><td>Feminin</td><td class="de">die</td><td class="de">eine</td><td class="de">keine</td><td><span class="de">die Frau</span> <button class="spi" onclick="spk('die Frau')">🔊</button></td></tr><tr><td>Neutrum</td><td class="de">das</td><td class="de">ein</td><td class="de">kein</td><td><span class="de">das Kind</span> <button class="spi" onclick="spk('das Kind')">🔊</button></td></tr><tr><td>Plural</td><td class="de">die</td><td class="de">—</td><td class="de">keine</td><td><span class="de">die Männer</span> <button class="spi" onclick="spk('die Männer')">🔊</button></td></tr></table><div class="tip"><strong>💡 KURAL:</strong> Sonu <b>-ung,-heit,-keit,-schaft,-tion,-tät</b> → daima <b class="de">die</b>. Sonu <b>-chen,-lein</b> → daima <b class="de">das</b>.</div></div>`,
+  gp:`<div class="gblock"><h3>KİŞİ ZAMİRLERİ</h3><table class="gt"><tr><th>TR</th><th>Almanca</th><th>Telaffuz</th><th></th></tr><tr><td>ben</td><td class="de">ich</td><td class="trc">ıh</td><td><button class="spi" onclick="spk('ich')">🔊</button></td></tr><tr><td>sen</td><td class="de">du</td><td class="trc">du</td><td><button class="spi" onclick="spk('du')">🔊</button></td></tr><tr><td>o (eril)</td><td class="de">er</td><td class="trc">er</td><td><button class="spi" onclick="spk('er')">🔊</button></td></tr><tr><td>o (dişil)</td><td class="de">sie</td><td class="trc">zi</td><td><button class="spi" onclick="spk('sie')">🔊</button></td></tr><tr><td>o (nötr)</td><td class="de">es</td><td class="trc">es</td><td><button class="spi" onclick="spk('es')">🔊</button></td></tr><tr><td>biz</td><td class="de">wir</td><td class="trc">vir</td><td><button class="spi" onclick="spk('wir')">🔊</button></td></tr><tr><td>siz (resmi)</td><td class="de">Sie</td><td class="trc">Zi (büyük S)</td><td><button class="spi" onclick="spk('Sie')">🔊</button></td></tr></table><div class="tip"><strong>💡 İŞ HAYATI:</strong> "Sie" (büyük S) = resmi hitap. İş yerinde herkese "Sie" de! "du" demeleri için izin bekle.</div></div>`,
+  gsv:`<div class="gblock"><h3>sein — OLMAK <button class="spi" onclick="spk('sein')">🔊</button></h3><table class="gt"><tr><th>Zamir</th><th>Şimdiki</th><th>Geçmiş</th><th>Örnek</th></tr><tr><td class="de">ich</td><td class="hl">bin</td><td class="de">war</td><td><span class="trc">Ich bin Ingenieur.</span> <button class="spi" onclick="spk('Ich bin Ingenieur')">🔊</button></td></tr><tr><td class="de">du</td><td class="hl">bist</td><td class="de">warst</td><td><span class="trc">Du bist müde.</span></td></tr><tr><td class="de">er/sie/es</td><td class="hl">ist</td><td class="de">war</td><td><span class="trc">Er ist mein Chef.</span></td></tr><tr><td class="de">wir</td><td class="hl">sind</td><td class="de">waren</td><td><span class="trc">Wir sind ein Team.</span></td></tr><tr><td class="de">sie/Sie</td><td class="hl">sind</td><td class="de">waren</td><td><span class="trc">Sie sind willkommen.</span></td></tr></table></div><div class="gblock"><h3>haben — SAHİP OLMAK <button class="spi" onclick="spk('haben')">🔊</button></h3><table class="gt"><tr><th>Zamir</th><th>Şimdiki</th><th>Geçmiş</th><th>Örnek</th></tr><tr><td class="de">ich</td><td class="hl">habe</td><td class="de">hatte</td><td><span class="trc">Ich habe eine Frage.</span> <button class="spi" onclick="spk('Ich habe eine Frage')">🔊</button></td></tr><tr><td class="de">du</td><td class="hl">hast</td><td class="de">hattest</td><td></td></tr><tr><td class="de">er/sie/es</td><td class="hl">hat</td><td class="de">hatte</td><td><span class="trc">Er hat einen Termin.</span></td></tr><tr><td class="de">wir/Sie</td><td class="hl">haben</td><td class="de">hatten</td><td><span class="trc">Wir haben Zeit.</span></td></tr></table><div class="tip"><strong>💡:</strong> "Ich habe Hunger" = Acıktım | "Ich habe Recht" = Haklıyım | "Ich habe Zeit" = Zamanım var</div></div>`,
+  gv:`<div class="gblock"><h3>DÜZENLI FİİL ÇEKİMİ — arbeiten <button class="spi" onclick="spk('arbeiten')">🔊</button></h3><table class="gt"><tr><th>Zamir</th><th>Ek</th><th>Tam hali</th><th></th></tr><tr><td class="de">ich</td><td class="hl">-e</td><td class="de">arbeite</td><td><button class="spi" onclick="spk('ich arbeite')">🔊</button></td></tr><tr><td class="de">du</td><td class="hl">-st</td><td class="de">arbeitest</td><td><button class="spi" onclick="spk('du arbeitest')">🔊</button></td></tr><tr><td class="de">er/sie/es</td><td class="hl">-t</td><td class="de">arbeitet</td><td><button class="spi" onclick="spk('er arbeitet')">🔊</button></td></tr><tr><td class="de">wir/Sie</td><td class="hl">-en</td><td class="de">arbeiten</td><td><button class="spi" onclick="spk('wir arbeiten')">🔊</button></td></tr></table><div class="tip"><strong>💡:</strong> wohnen, lernen, kaufen, machen hepsi aynı eki alır. Düzensiz: fahren, lesen, sprechen — ayrıca öğren.</div></div>`,
+  gs:`<div class="gblock"><h3>V2 KURALI — FİİL DAIMA 2. SIRADA</h3><table class="gt"><tr><th>Pos.1</th><th>FİİL (2)</th><th>Geri kalan</th><th></th></tr><tr><td class="de">Ich</td><td class="hl">arbeite</td><td class="de">in Berlin.</td><td><button class="spi" onclick="spk('Ich arbeite in Berlin')">🔊</button></td></tr><tr><td class="de">Morgen</td><td class="hl">arbeite</td><td class="de">ich in Berlin.</td><td><button class="spi" onclick="spk('Morgen arbeite ich in Berlin')">🔊</button></td></tr><tr><td class="de">In Berlin</td><td class="hl">arbeite</td><td class="de">ich morgen.</td><td><button class="spi" onclick="spk('In Berlin arbeite ich morgen')">🔊</button></td></tr></table><div class="tip"><strong>💡:</strong> Cümlenin başına ne gelirse gelsin, fiil hep 2. sıradadır. Değişmez kural!</div></div><div class="gblock"><h3>OLUMSUZ — nicht / kein</h3><table class="gt"><tr><th>Tür</th><th>Örnek</th><th></th></tr><tr><td>Fiil olumsuz</td><td class="de">Ich arbeite nicht.</td><td><button class="spi" onclick="spk('Ich arbeite nicht')">🔊</button></td></tr><tr><td>İsim olumsuz</td><td class="de">Ich habe kein Geld.</td><td><button class="spi" onclick="spk('Ich habe kein Geld')">🔊</button></td></tr></table><div class="tip"><strong>💡:</strong> Fiil → <b class="de">nicht</b> | İsim → <b class="de">kein/keine/kein</b></div></div>`,
+  gk:`<div class="gblock"><h3>4 KASUS (HAL EKİ)</h3><table class="gt"><tr><th>Kasus</th><th>Rol</th><th>der→</th><th>die→</th><th>das→</th></tr><tr><td class="hl">Nominativ</td><td class="trc">Özne</td><td class="de">der</td><td class="de">die</td><td class="de">das</td></tr><tr><td class="hl">Akkusativ</td><td class="trc">Nesne</td><td class="hl">den</td><td class="de">die</td><td class="de">das</td></tr><tr><td class="hl">Dativ</td><td class="trc">Dolaylı nesne</td><td class="hl">dem</td><td class="hl">der</td><td class="hl">dem</td></tr></table><div class="tip"><strong>💡:</strong> Sadece eril Akkusativ'de değişir: der → den. Dativ edatları: in, mit, bei, nach, seit, von, zu → daima Dativ!</div></div>`,
+  gm:`<div class="gblock"><h3>MODAL FİİLLER</h3><p>Modal fiil 2. sırada, asıl fiil EN SONA gider!</p><table class="gt"><tr><th>Fiil</th><th>Anlam</th><th>ich</th><th>er/sie</th><th>wir/Sie</th><th></th></tr><tr><td class="de">können</td><td class="trc">-ebilmek</td><td class="de">kann</td><td class="de">kann</td><td class="de">können</td><td><button class="spi" onclick="spk('Ich kann Deutsch sprechen')">🔊</button></td></tr><tr><td class="de">müssen</td><td class="trc">zorunda</td><td class="de">muss</td><td class="de">muss</td><td class="de">müssen</td><td><button class="spi" onclick="spk('Ich muss jetzt arbeiten')">🔊</button></td></tr><tr><td class="de">wollen</td><td class="trc">istemek</td><td class="de">will</td><td class="de">will</td><td class="de">wollen</td><td><button class="spi" onclick="spk('Ich will lernen')">🔊</button></td></tr><tr><td class="de">möchten</td><td class="trc">isterim (kibar)</td><td class="de">möchte</td><td class="de">möchte</td><td class="de">möchten</td><td><button class="spi" onclick="spk('Ich möchte bitte zahlen')">🔊</button></td></tr><tr><td class="de">dürfen</td><td class="trc">izin</td><td class="de">darf</td><td class="de">darf</td><td class="de">dürfen</td><td><button class="spi" onclick="spk('Darf ich fragen')">🔊</button></td></tr><tr><td class="de">sollen</td><td class="trc">-meli (görev)</td><td class="de">soll</td><td class="de">soll</td><td class="de">sollen</td><td><button class="spi" onclick="spk('Ich soll pünktlich sein')">🔊</button></td></tr></table><div class="tip"><strong>💡 ÖRNEK:</strong> "Ich <b class="de">kann</b> Deutsch <b class="de">sprechen</b>." — Modal 2. sırada, asıl fiil sona!</div></div>`,
+  gperf:`<div class="gblock"><h3>GEÇMİŞ ZAMAN — Perfekt</h3><p>Günlük konuşmada geçmiş için Perfekt: <b class="de">haben/sein + Partizip II</b></p><table class="gt"><tr><th>Fiil</th><th>Partizip II</th><th>Örnek</th><th></th></tr><tr><td class="de">machen</td><td class="hl">gemacht</td><td class="de">Ich habe es gemacht.</td><td><button class="spi" onclick="spk('Ich habe es gemacht')">🔊</button></td></tr><tr><td class="de">arbeiten</td><td class="hl">gearbeitet</td><td class="de">Ich habe gearbeitet.</td><td><button class="spi" onclick="spk('Ich habe gearbeitet')">🔊</button></td></tr><tr><td class="de">kaufen</td><td class="hl">gekauft</td><td class="de">Ich habe das gekauft.</td><td><button class="spi" onclick="spk('Ich habe das gekauft')">🔊</button></td></tr><tr><td class="de">gehen</td><td class="hl">gegangen</td><td class="de">Ich bin gegangen.</td><td><button class="spi" onclick="spk('Ich bin gegangen')">🔊</button></td></tr><tr><td class="de">kommen</td><td class="hl">gekommen</td><td class="de">Er ist gekommen.</td><td><button class="spi" onclick="spk('Er ist gekommen')">🔊</button></td></tr><tr><td class="de">sprechen</td><td class="hl">gesprochen</td><td class="de">Wir haben gesprochen.</td><td><button class="spi" onclick="spk('Wir haben gesprochen')">🔊</button></td></tr></table><div class="tip"><strong>💡:</strong> Hareket fiilleri (gehen, kommen, fahren) → <b class="de">sein</b>. Diğerleri → <b class="de">haben</b>.</div></div>`,
+  gbag:`<div class="gblock"><h3>BAĞLAÇLAR — Fiil Sona Gider!</h3><p>weil, obwohl, damit, wenn gibi bağlaçlardan sonra fiil cümlenin sonuna gider.</p><table class="gt"><tr><th>Bağlaç</th><th>Anlam</th><th>Örnek</th><th></th></tr><tr><td class="de">weil</td><td class="trc">çünkü</td><td class="de">Ich lerne Deutsch, weil ich hier arbeite.</td><td><button class="spi" onclick="spk('Ich lerne Deutsch, weil ich hier arbeite')">🔊</button></td></tr><tr><td class="de">obwohl</td><td class="trc">-e rağmen</td><td class="de">Obwohl es schwer ist, mache ich weiter.</td><td><button class="spi" onclick="spk('Obwohl es schwer ist, mache ich weiter')">🔊</button></td></tr><tr><td class="de">wenn</td><td class="trc">eğer</td><td class="de">Wenn ich Zeit habe, lerne ich mehr.</td><td><button class="spi" onclick="spk('Wenn ich Zeit habe, lerne ich mehr')">🔊</button></td></tr><tr><td class="de">damit</td><td class="trc">-mek için</td><td class="de">Ich lerne Deutsch, damit ich arbeiten kann.</td><td><button class="spi" onclick="spk('Ich lerne Deutsch, damit ich arbeiten kann')">🔊</button></td></tr></table><div class="tip"><strong>💡 KURAL:</strong> Bağlaç + özne + ... + <b class="de">FİİL</b>. Fiil daima en sona!</div></div>`,
+  gtell:`<div class="gblock"><h3>🔊 TELAFFUZ REHBERİ</h3><p>Almanca telaffuz tutarlıdır — yazdığın gibi okursun!</p><table class="gt"><tr><th>Harf/Ses</th><th>Türkçe Karşılığı</th><th>Örnek</th><th>Dinle</th></tr><tr><td class="de">ei</td><td class="trc">"ay" gibi</td><td class="de">mein, nein, sein</td><td><button class="spi" onclick="spk('mein nein sein')">🔊</button></td></tr><tr><td class="de">ie</td><td class="trc">uzun "i"</td><td class="de">die, wie, nie</td><td><button class="spi" onclick="spk('die wie nie')">🔊</button></td></tr><tr><td class="de">eu / äu</td><td class="trc">"oy" gibi</td><td class="de">neu, heute, Häuser</td><td><button class="spi" onclick="spk('neu heute Häuser')">🔊</button></td></tr><tr><td class="de">sch</td><td class="trc">"ş"</td><td class="de">Schule, schön, Tisch</td><td><button class="spi" onclick="spk('Schule schön Tisch')">🔊</button></td></tr><tr><td class="de">ch (ich-Laut)</td><td class="trc">"h" ile "ş" arası</td><td class="de">ich, nicht, mich</td><td><button class="spi" onclick="spk('ich nicht mich')">🔊</button></td></tr><tr><td class="de">w</td><td class="trc">"v" gibi</td><td class="de">wir, wie, Wohnung</td><td><button class="spi" onclick="spk('wir wie Wohnung')">🔊</button></td></tr><tr><td class="de">v</td><td class="trc">"f" gibi</td><td class="de">Vater, von, vier</td><td><button class="spi" onclick="spk('Vater von vier')">🔊</button></td></tr><tr><td class="de">ü</td><td class="trc">dudak "u", dil "i"</td><td class="de">über, fünf, Tür</td><td><button class="spi" onclick="spk('über fünf Tür')">🔊</button></td></tr><tr><td class="de">ö</td><td class="trc">dudak "o", dil "e"</td><td class="de">schön, können, hören</td><td><button class="spi" onclick="spk('schön können hören')">🔊</button></td></tr><tr><td class="de">ä</td><td class="trc">açık "e"</td><td class="de">Ärger, Käse, Mädchen</td><td><button class="spi" onclick="spk('Ärger Käse Mädchen')">🔊</button></td></tr><tr><td class="de">ß</td><td class="trc">uzun "s"</td><td class="de">Straße, heißen, groß</td><td><button class="spi" onclick="spk('Straße heißen groß')">🔊</button></td></tr></table></div>`,
+};
+
+const PHRASES = {
+  "🏢 İŞ & KARİYER":[
+    {de:"Guten Morgen! Wie geht es Ihnen?",tr:"Günaydın! Nasılsınız?"},
+    {de:"Ich habe einen Termin mit Herrn Schmidt.",tr:"Bay Schmidt ile randevum var."},
+    {de:"Können Sie das bitte wiederholen?",tr:"Bunu tekrar eder misiniz lütfen?"},
+    {de:"Könnten Sie bitte langsamer sprechen?",tr:"Biraz daha yavaş konuşabilir misiniz?"},
+    {de:"Entschuldigung, ich bin neu hier.",tr:"Özür dilerim, burada yeniyim."},
+    {de:"Wann ist die Deadline für das Projekt?",tr:"Projenin son tarihi ne zaman?"},
+    {de:"Ich schicke Ihnen die Unterlagen per E-Mail.",tr:"Belgeleri e-posta ile gönderiyorum."},
+    {de:"Haben Sie kurz Zeit für mich?",tr:"Kısa bir dakikanız var mı?"},
+    {de:"Ich bin im Homeoffice heute.",tr:"Bugün evden çalışıyorum."},
+    {de:"Können wir das Treffen verschieben?",tr:"Toplantıyı erteleyebilir miyiz?"},
+  ],
+  "🏠 GÜNLÜK HAYAT":[
+    {de:"Wo ist die nächste U-Bahn-Station?",tr:"En yakın metro istasyonu nerede?"},
+    {de:"Wie viel kostet das bitte?",tr:"Bu ne kadar lütfen?"},
+    {de:"Können Sie mir helfen?",tr:"Bana yardım edebilir misiniz?"},
+    {de:"Ich suche eine Wohnung zur Miete.",tr:"Kiralık daire arıyorum."},
+    {de:"Bis wann ist das Geschäft geöffnet?",tr:"Mağaza ne zamana kadar açık?"},
+    {de:"Wo kann ich hier parken?",tr:"Burada nereye park edebilirim?"},
+    {de:"Das Wetter ist heute schön.",tr:"Bugün hava güzel."},
+  ],
+  "🏥 SAĞLIK & ACİL":[
+    {de:"Ich brauche dringend einen Arzt.",tr:"Acilen bir doktora ihtiyacım var."},
+    {de:"Bitte rufen Sie den Krankenwagen! 112",tr:"Lütfen ambulans çağırın! 112"},
+    {de:"Ich habe starke Schmerzen hier.",tr:"Burada çok şiddetli ağrım var."},
+    {de:"Ich bin allergisch gegen Penizillin.",tr:"Penisiline alerjim var."},
+    {de:"Hilfe! Rufen Sie die Polizei!",tr:"İmdat! Polisi çağırın!"},
+  ],
+  "👋 TANIŞMA":[
+    {de:"Mein Name ist ... Ich komme aus der Türkei.",tr:"Adım ... Türkiye'den geliyorum."},
+    {de:"Ich lebe seit einem Jahr in Deutschland.",tr:"Bir yıldır Almanya'da yaşıyorum."},
+    {de:"Ich lerne noch Deutsch, bitte haben Sie Geduld.",tr:"Hâlâ Almanca öğreniyorum, sabırlı olun lütfen."},
+    {de:"Sehr angenehm! Freut mich, Sie kennenzulernen.",tr:"Memnun oldum! Sizi tanımaktan memnunum."},
+    {de:"Ich arbeite als Ingenieur bei einer Firma.",tr:"Bir şirkette mühendis olarak çalışıyorum."},
+  ],
+  "📋 RESMİ İŞLEMLER":[
+    {de:"Ich möchte mich hier anmelden.",tr:"Buraya adres tescili yaptırmak istiyorum."},
+    {de:"Welche Unterlagen benötige ich dafür?",tr:"Bunun için hangi belgeler gerekli?"},
+    {de:"Wann bekomme ich Bescheid?",tr:"Ne zaman haber alırım?"},
+    {de:"Kann ich einen Termin vereinbaren?",tr:"Randevu alabilir miyim?"},
+    {de:"Mein Visum läuft bald ab.",tr:"Vizem yakında sona eriyor."},
+  ],
+  "💬 GÜNLÜK KONUŞMA":[
+    {de:"Das klingt sehr gut!",tr:"Bu kulağa çok iyi geliyor!"},
+    {de:"Ich bin damit einverstanden.",tr:"Buna katılıyorum."},
+    {de:"Das weiß ich leider nicht.",tr:"Bunu maalesef bilmiyorum."},
+    {de:"Kein Problem, das erledige ich.",tr:"Sorun değil, bunu hallediyorum."},
+    {de:"Vielen Dank für Ihre Hilfe!",tr:"Yardımınız için çok teşekkürler!"},
+    {de:"Alles klar! Bis bald!",tr:"Tamam! Yakında görüşürüz!"},
+  ],
+};
+
+const SENTENCES = [
+  {de:"Ich bin Ingenieur und komme aus der Türkei.",tr:"Ben mühendisim ve Türkiye'den geliyorum.",note:"sein + kommen aus"},
+  {de:"Ich lebe seit zwei Jahren in Berlin.",tr:"İki yıldır Berlin'de yaşıyorum.",note:"seit + Dativ (zaman)"},
+  {de:"Ich arbeite bei einer deutschen Firma.",tr:"Bir Alman şirketinde çalışıyorum.",note:"arbeiten bei + şirket"},
+  {de:"Ich spreche ein bisschen Deutsch.",tr:"Biraz Almanca konuşuyorum.",note:"ein bisschen = biraz"},
+  {de:"Können Sie mir bitte helfen?",tr:"Bana yardım edebilir misiniz?",note:"Modal + Dativ + bitte"},
+  {de:"Ich verstehe das leider nicht ganz.",tr:"Bunu tam olarak anlamıyorum maalesef.",note:"leider + nicht ganz"},
+  {de:"Morgen habe ich einen wichtigen Termin.",tr:"Yarın önemli bir randevum var.",note:"V2: Morgen → habe"},
+  {de:"Ich suche eine günstige Wohnung in der Nähe.",tr:"Yakınlarda uygun daire arıyorum.",note:"günstig = uygun fiyatlı"},
+  {de:"Obwohl es schwierig ist, lerne ich jeden Tag.",tr:"Zor olmasına rağmen her gün öğreniyorum.",note:"obwohl + fiil sona"},
+  {de:"Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",tr:"Almanya'da çalışmak istediğim için Almanca öğreniyorum.",note:"weil + fiil sona"},
+  {de:"Wenn ich Deutsch besser kann, werde ich mehr verdienen.",tr:"Almancam iyileşince daha fazla kazanacağım.",note:"wenn + werden"},
+  {de:"Das war ein sehr produktives Gespräch.",tr:"Bu çok verimli bir konuşmaydı.",note:"war = sein'ın geçmişi"},
+  {de:"Schließlich habe ich die Prüfung bestanden!",tr:"Sonunda sınavı geçtim!",note:"schließlich + Perfekt"},
+  {de:"Ich würde gerne mehr über die Stelle erfahren.",tr:"Pozisyon hakkında daha fazla bilgi almak isterim.",note:"Konjunktiv II: würde"},
+  {de:"Herzlichen Glückwunsch zu Ihrem neuen Job!",tr:"Yeni işiniz hayırlı olsun!",note:"Herzlichen Glückwunsch zu + Dativ"},
+];
+
+const SIX_MONTH = [
+  {m:"AY 1-2",lv:"A1",t:"TEMEL: İLK ADIMLAR",items:["Tanışma, sayılar, renkler, günler","der/die/das artikeller","sein ve haben fiilleri","Temel kelimeler: ev, aile, iş","Hedef: Kendini tanıtabilmek"]},
+  {m:"AY 3",lv:"A2 (Başlangıç)",t:"GELİŞME: CÜMLE KURMA",items:["V2 kuralı — fiil 2. pozisyonda","Geniş zaman fiil çekimi","Modal fiiller: können, müssen, wollen","Akkusativ (kimi/neyi)","Hedef: Basit günlük konuşmalar"]},
+  {m:"AY 4",lv:"A2 (Bitiş)",t:"GELİŞME: GEÇMİŞ ZAMAN",items:["Perfekt (geçmiş zaman)","Dativ (kime/neye)","İş ve kariyer kelime dağarcığı","Resmi yazışma kalıpları","Hedef: Günlük hayatı anlatabilmek"]},
+  {m:"AY 5",lv:"B1 (Başlangıç)",t:"UÇUŞ: KARMAŞIK YAPILAR",items:["Koşul cümleleri (wenn, weil, obwohl)","Konjunktiv II (würde, könnte)","İş başvurusu yazabilmek","Haber/podcast dinleme pratiği","Hedef: İş görüşmesine girebilmek"]},
+  {m:"AY 6",lv:"B1 (Bitiş)",t:"HEDEF: B1 SINAVI 🎯",items:["Tüm yapıları pekiştirme","B1 sınav pratikleri (Goethe/Telc)","200+ kelime aktif kullanım","Native ile konuşma (Tandem)","HEDEF: B1 SERTİFİKASI!"]},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let ST = {xp:0,streak:1,learned:[],todayDone:[],today:1,week:1};
+function save(){try{localStorage.setItem('dm4',JSON.stringify(ST));}catch(e){}}
+function load(){try{const s=localStorage.getItem('dm4');if(s)ST={...ST,...JSON.parse(s)};}catch(e){}}
+
+// ============================================================
+// TTS
+// ============================================================
+function spk(txt, lang='de-DE'){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang=lang; u.rate=0.85; u.pitch=1;
+  const vs=speechSynthesis.getVoices();
+  const dv=vs.find(v=>v.lang.startsWith('de'));
+  if(dv)u.voice=dv;
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+
+// ============================================================
+// XP
+// ============================================================
+function addXP(n){
+  ST.xp+=n; save(); updateHeader();
+  showToast('+'+n+' XP 🔥');
+}
+function updateHeader(){
+  document.getElementById('hXP').textContent=ST.xp+' XP';
+  document.getElementById('hStr').textContent='🔥 '+ST.streak;
+  document.getElementById('hDay').textContent='GÜN '+ST.today;
+  const lv=ST.xp<400?'A1':ST.xp<1200?'A2':'B1';
+  document.getElementById('hLv').textContent=lv;
+}
+function showToast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2000);
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function go(id){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.dtab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('scr-'+id).classList.add('on');
+  const map=['home','vocab','quiz','match','grammar','phrases','sentences','export','progress'];
+  const i=map.indexOf(id);
+  if(i>=0){
+    document.querySelectorAll('.nb')[i]?.classList.add('on');
+    document.querySelectorAll('.dtab')[i]?.classList.add('on');
+  }
+  if(id==='vocab')initVocab();
+  if(id==='quiz')initQuiz();
+  if(id==='match')newMatch();
+  if(id==='grammar')renderGrammarTabs();
+  window.scrollTo(0,0);
+}
+
+// ============================================================
+// VOCAB
+// ============================================================
+let vQ=[], vI=0, vFlip=false;
+
+function getTQ(){
+  const now=Date.now();
+  const nw=VOCAB.filter(v=>v.day===ST.today && !ST.todayDone.includes(v.de));
+  const rv=ST.learned
+    .filter(l=>l.nr<=now && !ST.todayDone.includes(l.id))
+    .map(l=>VOCAB.find(v=>v.de===l.id)).filter(Boolean)
+    .map(v=>({...v,_rv:true}));
+  return [...nw,...rv];
+}
+
+function initVocab(){
+  vQ=getTQ();
+  if(vQ.length===0 && ST.today<20){
+    ST.today++; ST.todayDone=[]; save();
+    // unlock grammar week
+    ST.week=Math.ceil(ST.today/7); save();
+    vQ=getTQ();
+  }
+  vI=0; vFlip=false;
+  updateRBar(); loadVC();
+}
+
+function updateRBar(){
+  const now=Date.now();
+  const tn=VOCAB.filter(v=>v.day===ST.today).length;
+  const done=ST.todayDone.length;
+  document.getElementById('riN').textContent=Math.max(0,tn-done);
+  document.getElementById('riR').textContent=ST.learned.filter(l=>l.nr<=now).length;
+  document.getElementById('riD').textContent=ST.learned.filter(l=>l.lv>=1).length;
+  updateHomeStats();
+}
+
+function loadVC(){
+  if(vI>=vQ.length){
+    const w=document.getElementById('vWord');
+    w.style.fontSize='2rem'; w.textContent='🎉 BİTTİ!';
+    document.getElementById('vArt').textContent='';
+    document.getElementById('vTr').textContent='Bugünkü set tamam! Quiz ile pekiştir.';
+    document.getElementById('vTr').classList.add('on');
+    document.getElementById('vEx').textContent='';
+    document.getElementById('vEx').classList.remove('on');
+    document.getElementById('vHint').style.display='none';
+    document.getElementById('vRevTag').style.display='none';
+    document.getElementById('cpL').textContent=vQ.length+'/'+vQ.length;
+    document.getElementById('cpF').style.width='100%';
+    return;
+  }
+  const v=vQ[vI];
+  const w=document.getElementById('vWord');
+  w.style.fontSize='2.8rem'; w.textContent=v.de;
+  document.getElementById('vArt').textContent=v.art?v.art.toUpperCase():'';
+  document.getElementById('vTag').textContent='GÜN '+v.day;
+  document.getElementById('vTr').textContent=v.tr;
+  document.getElementById('vTr').classList.remove('on');
+  document.getElementById('vEx').textContent=v.ex;
+  document.getElementById('vEx').classList.remove('on');
+  document.getElementById('vHint').style.display='block';
+  document.getElementById('vRevTag').style.display=v._rv?'block':'none';
+  document.getElementById('cpL').textContent=(vI+1)+'/'+vQ.length;
+  document.getElementById('cpR').textContent='GÜN '+ST.today;
+  document.getElementById('cpF').style.width=((vI+1)/vQ.length*100)+'%';
+  vFlip=false;
+  document.getElementById('spkTxt').textContent='SESLİ OKU';
+  document.getElementById('spkBtn').classList.remove('spking');
+  spk(v.de);
+}
+
+function flipV(){
+  if(vFlip)return;
+  document.getElementById('vTr').classList.add('on');
+  document.getElementById('vEx').classList.add('on');
+  document.getElementById('vHint').style.display='none';
+  vFlip=true;
+  const v=vQ[vI];
+  if(v)spk(v.de+'. '+(v.ex.split('—')[0].trim()));
+}
+
+function spkCard(){
+  if(!vQ[vI])return;
+  const v=vQ[vI];
+  const btn=document.getElementById('spkBtn');
+  const txt=document.getElementById('spkTxt');
+  btn.classList.add('spking'); txt.textContent='▶ OYNATILIYOR...';
+  const toSpeak=(v.art?v.art.toLowerCase()+' ':'')+v.de+
+    (vFlip?'. '+(v.ex.split('—')[0].trim()):'');
+  spk(toSpeak);
+  setTimeout(()=>{btn.classList.remove('spking');txt.textContent='SESLİ OKU';},3500);
+}
+
+function rateV(r){
+  if(!vFlip){flipV();return;}
+  const v=vQ[vI];
+  const now=Date.now();
+  const ivs=[0,5*60*1000,24*3600*1000];
+  const iv=ivs[r===0?0:r===1?1:2];
+  const ex=ST.learned.find(l=>l.id===v.de);
+  if(ex){ex.lv=Math.max(0,ex.lv+(r>0?1:-1));ex.nr=now+iv;}
+  else ST.learned.push({id:v.de,lv:r,nr:now+iv});
+  if(!ST.todayDone.includes(v.de))ST.todayDone.push(v.de);
+  if(r===2)addXP(5); else if(r===1)addXP(2);
+  save(); updateRBar();
+  if(r===0)vQ.push({...vQ[vI]});
+  vI++; loadVC();
+}
+
+// ============================================================
+// QUIZ — smart: 70% new day words + 30% old random
+// ============================================================
+let qArr=[], qI2=0, qSc2=0, qAns2=false;
+
+function initQuiz(){
+  const pool=ST.learned.length>=4
+    ? ST.learned.map(l=>VOCAB.find(v=>v.de===l.id)).filter(Boolean)
+    : VOCAB.slice(0,40);
+  if(pool.length<4){
+    document.getElementById('qText').textContent='Önce kelime kartlarını çalış!';
+    document.getElementById('ogrid').innerHTML='';
+    return;
+  }
+  // 70% from current day, 30% from older days
+  const todayPool=pool.filter(v=>v.day===ST.today);
+  const oldPool=pool.filter(v=>v.day<ST.today);
+  const todayCount=Math.min(7,todayPool.length);
+  const oldCount=Math.min(3,oldPool.length);
+  const todaySel=[...todayPool].sort(()=>Math.random()-.5).slice(0,todayCount);
+  const oldSel=[...oldPool].sort(()=>Math.random()-.5).slice(0,oldCount);
+  const combined=[...todaySel,...oldSel].sort(()=>Math.random()-.5).slice(0,10);
+  qArr=combined.map(v=>{
+    const wrngs=VOCAB.filter(x=>x.de!==v.de&&x.tr!==v.tr).sort(()=>Math.random()-.5).slice(0,3);
+    return {q:v.de,art:v.art,a:v.tr,opts:[...wrngs.map(w=>w.tr),v.tr].sort(()=>Math.random()-.5),hint:v.ex,old:v.day<ST.today};
+  });
+  qI2=0; qSc2=0; qAns2=false;
+  const oldInQ=qArr.filter(q=>q.old).length;
+  document.getElementById('qOldLbl').textContent=oldInQ+' eski';
+  renderQ();
+}
+
+function renderQ(){
+  if(qI2>=qArr.length){showQRes();return;}
+  const q=qArr[qI2];
+  qAns2=false;
+  document.getElementById('qI').textContent=qI2+1;
+  document.getElementById('qT').textContent=qArr.length;
+  document.getElementById('qSc').textContent=qSc2;
+  document.getElementById('qType').textContent=q.old?'ESKİ KELİME — TÜRKÇE ANLAMI?':'TÜRKÇE ANLAMI?';
+  document.getElementById('qText').textContent=(q.art?q.art+' ':'')+q.q;
+  document.getElementById('qText').style.color=q.old?'var(--pur)':'var(--tx)';
+  document.getElementById('qSub').textContent=q.old?'📚 Önceki günden':'';
+  document.getElementById('qFb').className='qfb';
+  document.getElementById('nqBtn').className='nqbtn';
+  const keys=['A','B','C','D'];
+  document.getElementById('ogrid').innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='obtn';
+    b.innerHTML=`<span class="ok">${keys[i]}</span>${o}`;
+    b.onclick=()=>checkQ(o,q.a,b,q.hint,q.q);
+    document.getElementById('ogrid').appendChild(b);
+  });
+}
+
+function checkQ(sel,correct,btn,hint,deWord){
+  if(qAns2)return; qAns2=true;
+  document.querySelectorAll('.obtn').forEach(b=>{
+    b.classList.add('dis');
+    if(b.textContent.slice(1).trim()===correct)b.classList.add('cor');
+  });
+  const fb=document.getElementById('qFb');
+  if(sel===correct){
+    btn.classList.add('cor');
+    fb.textContent='✓ Doğru! '+hint;
+    fb.className='qfb on good';
+    qSc2++; addXP(10); spk(deWord);
+  } else {
+    btn.classList.add('wrg');
+    fb.textContent='✗ Yanlış. Doğrusu: '+correct;
+    fb.className='qfb on bad';
+    spk(deWord);
+  }
+  document.getElementById('nqBtn').classList.add('on');
+}
+
+function nextQ(){qI2++;renderQ();}
+
+function showQRes(){
+  document.getElementById('qText').textContent=`Tebrikler! ${qSc2}/${qArr.length} 🎯`;
+  document.getElementById('qType').textContent='// SONUÇ';
+  document.getElementById('ogrid').innerHTML='';
+  const fb=document.getElementById('qFb');
+  fb.textContent=qSc2>=7?`Süper! ${qSc2*10} XP kazandın!`:`${qSc2*10} XP kazandın. Devam et!`;
+  fb.className='qfb on '+(qSc2>=7?'good':'bad');
+  const b=document.getElementById('nqBtn');
+  b.textContent='🔄 TEKRAR'; b.className='nqbtn on'; b.onclick=initQuiz;
+}
+
+// ============================================================
+// MATCHING GAME
+// ============================================================
+let mSel=null, mMatched2=0, mWrong2=0, mPairs=[], mTimer2=0, mTimerInt=null;
+
+function newMatch(){
+  clearInterval(mTimerInt);
+  mSel=null; mMatched2=0; mWrong2=0; mTimer2=0;
+  document.getElementById('mMatched').textContent=0;
+  document.getElementById('mWrong').textContent=0;
+  document.getElementById('mTimer').textContent=0;
+  document.getElementById('mResult').className='mresult';
+  document.getElementById('mNewBtn').className='mnew-btn';
+
+  const pool=ST.learned.length>=5
+    ? ST.learned.map(l=>VOCAB.find(v=>v.de===l.id)).filter(Boolean)
+    : VOCAB.slice(0,30);
+  mPairs=[...pool].sort(()=>Math.random()-.5).slice(0,5);
+
+  const deShuffle=[...mPairs].sort(()=>Math.random()-.5);
+  const trShuffle=[...mPairs].sort(()=>Math.random()-.5);
+
+  const deCol=document.getElementById('mDeCol');
+  const trCol=document.getElementById('mTrCol');
+  deCol.innerHTML=''; trCol.innerHTML='';
+
+  deShuffle.forEach(p=>{
+    const c=document.createElement('div');
+    c.className='mcard de-card';
+    c.textContent=p.de;
+    c.dataset.id=p.de;
+    c.dataset.side='de';
+    c.onclick=()=>selectMCard(c);
+    deCol.appendChild(c);
+  });
+  trShuffle.forEach(p=>{
+    const c=document.createElement('div');
+    c.className='mcard tr-card';
+    c.textContent=p.tr;
+    c.dataset.id=p.de;
+    c.dataset.side='tr';
+    c.onclick=()=>selectMCard(c);
+    trCol.appendChild(c);
+  });
+
+  mTimerInt=setInterval(()=>{
+    mTimer2++; document.getElementById('mTimer').textContent=mTimer2;
+  },1000);
+}
+
+function selectMCard(c){
+  if(c.classList.contains('matched'))return;
+  if(mSel===c){c.classList.remove('sel');mSel=null;return;}
+
+  if(!mSel){
+    c.classList.add('sel'); mSel=c; return;
+  }
+
+  // Check if same side
+  if(mSel.dataset.side===c.dataset.side){
+    mSel.classList.remove('sel'); mSel=c; c.classList.add('sel'); return;
+  }
+
+  // Check match
+  if(mSel.dataset.id===c.dataset.id){
+    mSel.classList.remove('sel'); mSel.classList.add('matched');
+    c.classList.add('matched');
+    // speak the German word
+    const v=VOCAB.find(x=>x.de===mSel.dataset.id||x.de===c.dataset.id);
+    if(v)spk(v.de);
+    mMatched2++;
+    document.getElementById('mMatched').textContent=mMatched2;
+    addXP(8);
+    mSel=null;
+    if(mMatched2===5){
+      clearInterval(mTimerInt);
+      const res=document.getElementById('mResult');
+      res.textContent=`🎉 Tamamlandı! ${mTimer2} saniyede, ${mWrong2} hata. +${8*5} XP!`;
+      res.className='mresult on';
+      document.getElementById('mNewBtn').className='mnew-btn on';
+    }
+  } else {
+    // Wrong
+    mWrong2++;
+    document.getElementById('mWrong').textContent=mWrong2;
+    c.classList.add('wrong-flash');
+    mSel.classList.add('wrong-flash');
+    const prev=mSel;
+    setTimeout(()=>{
+      c.classList.remove('wrong-flash','sel');
+      prev.classList.remove('wrong-flash','sel');
+    },400);
+    mSel=null;
+  }
+}
+
+// ============================================================
+// GRAMMAR — weekly unlock
+// ============================================================
+function renderGrammarTabs(){
+  const week=ST.week||1;
+  const tabsEl=document.getElementById('gtabs');
+  const contentEl=document.getElementById('gramContent');
+  document.getElementById('gramSub').textContent='// HAFTA '+week+' — '+
+    (week>=4?'B1 SEVİYE':week>=3?'A2 SEVİYE':week>=2?'A1 TAMAMLAMA':'A1 TEMEL')+' İÇERİĞİ AÇIK';
+
+  tabsEl.innerHTML='';
+  contentEl.innerHTML='';
+
+  let firstActive=null;
+  GRAM_TABS.forEach((t,i)=>{
+    const unlocked=t.week<=week;
+    const btn=document.createElement('button');
+    btn.className='gtab'+(unlocked?'':' locked')+(i===0?' on':'');
+    btn.textContent=unlocked?t.label:'🔒 '+t.label;
+    if(unlocked){
+      btn.onclick=()=>{
+        document.querySelectorAll('.gtab').forEach(b=>b.classList.remove('on'));
+        document.querySelectorAll('.gsec').forEach(s=>s.classList.remove('on'));
+        btn.classList.add('on');
+        document.getElementById('gs-'+t.id).classList.add('on');
+      };
+      if(!firstActive)firstActive=t.id;
+    } else {
+      btn.onclick=()=>showToast('Hafta '+t.week+' gelince açılacak! 🔒');
+    }
+    tabsEl.appendChild(btn);
+
+    const sec=document.createElement('div');
+    sec.className='gsec'+(i===0?' on':'');
+    sec.id='gs-'+t.id;
+    if(unlocked){
+      sec.innerHTML=GRAM_CONTENT[t.id]||'<p style="color:var(--mt)">İçerik yükleniyor...</p>';
+    } else {
+      const weekNames={2:'2. Hafta (Gün 8-14)',3:'3. Hafta (Gün 15-21)',4:'4. Hafta (Gün 22+)'};
+      sec.innerHTML=`<div class="lock-banner"><div class="li">🔒</div><p>Bu bölüm <strong>${weekNames[t.week]||('Hafta '+t.week)}</strong>'da açılacak.<br>Her gün çalışmaya devam et!</p></div>`;
+    }
+    contentEl.appendChild(sec);
+  });
+
+  // Activate first unlocked tab
+  if(firstActive){
+    document.getElementById('gs-'+firstActive).classList.add('on');
+  }
+}
+
+// ============================================================
+// PHRASES
+// ============================================================
+function renderPhrases(){
+  let html='';
+  for(const [cat,items] of Object.entries(PHRASES)){
+    html+=`<div class="pcat">${cat}</div>`;
+    items.forEach(p=>{
+      const safe=p.de.replace(/'/g,"\\'");
+      html+=`<div class="pitem"><button class="pspk" onclick="spk('${safe}')">🔊</button><div class="ptxts"><div class="pde">${p.de}</div><div class="ptr">${p.tr}</div></div></div>`;
+    });
+  }
+  document.getElementById('phrasesContent').innerHTML=html;
+}
+
+// ============================================================
+// SENTENCES
+// ============================================================
+function renderSentences(){
+  let html=`<div class="gblock" style="margin-bottom:11px"><h3>TEMEL KURAL</h3><p><b class="de">Özne + Fiil + Nesne/Yer</b> — Fiil daima 2. pozisyonda! <button class="spi" onclick="spk('Ich arbeite in Berlin. Morgen arbeite ich in Berlin')">🔊</button></p></div>`;
+  SENTENCES.forEach((s,i)=>{
+    const safe=s.de.replace(/'/g,"\\'");
+    html+=`<div class="sitem"><div class="sde">${i+1}. ${s.de}<button class="spi" onclick="spk('${safe}')">🔊</button></div><div class="str">${s.tr}</div><div class="snote">// ${s.note}</div></div>`;
+  });
+  document.getElementById('sentContent').innerHTML=html;
+}
+
+// ============================================================
+// HOME
+// ============================================================
+function updateHomeStats(){
+  const now=Date.now();
+  document.getElementById('sL').textContent=ST.learned.filter(l=>l.lv>=1).length;
+  document.getElementById('sR').textContent=ST.learned.filter(l=>l.nr<=now).length;
+  document.getElementById('sS').textContent=ST.streak;
+  document.getElementById('sX').textContent=ST.xp;
+  const tn=VOCAB.filter(v=>v.day===ST.today).length;
+  const done=ST.todayDone.length;
+  const pct=Math.min(100,(done/Math.max(tn,1))*100);
+  document.getElementById('todayFill').style.width=pct+'%';
+  document.getElementById('todayLbl').textContent=done+' / '+tn+' tamamlandı';
+  document.getElementById('vocabAs').textContent=Math.max(0,tn-done)+' yeni kelime';
+  const wk=ST.week||1;
+  document.getElementById('gramAs').textContent=wk>=4?'B1 içerik açık':wk>=3?'A2 tam':wk>=2?'A1 tam':'A1 başlangıç';
+}
+
+function renderTimeline(){
+  let html='';
+  SIX_MONTH.forEach((m,i)=>{
+    const act=i===0;
+    html+=`<div class="mblock${act?' active-m':''}"><h3>${m.m} — ${m.lv}</h3><p style="font-size:.78rem;color:var(--ac);font-family:var(--mono);margin-bottom:6px;">${m.t}</p><ul>${m.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  });
+  document.getElementById('homeTimeline').innerHTML=html;
+}
+
+// ============================================================
+// PROGRESS
+// ============================================================
+function renderProgress(){
+  let html='';
+  SIX_MONTH.forEach((m,i)=>{
+    html+=`<div class="mblock${i===0?' active-m':''}"><h3>${m.m} — ${m.lv} — ${m.t}</h3><ul>${m.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  });
+  html+=`<div class="gblock" style="margin-top:10px"><h3>GÜNLÜK 30 DK PLAN</h3><table class="gt"><tr><th>Süre</th><th>Aktivite</th></tr><tr><td class="de">10 dk</td><td class="trc">Kelime Kartları (yeni + tekrar)</td></tr><tr><td class="de">10 dk</td><td class="trc">Quiz veya Eşleştirme Oyunu</td></tr><tr><td class="de">10 dk</td><td class="trc">Gramer okuma veya Kalıplar</td></tr><tr><td class="de">+15 dk</td><td class="trc">YouTube: Easy German veya Nicos Weg</td></tr></table></div><div class="gblock"><h3>ÜCRETSİZ KAYNAKLAR</h3><table class="gt"><tr><th>Kaynak</th><th>Ne için?</th></tr><tr><td class="de">DW Deutsch</td><td class="trc">A1-B1 ücretsiz dersler (dw.com)</td></tr><tr><td class="de">Nicos Weg (ARD)</td><td class="trc">Dizi formatında A1-B1</td></tr><tr><td class="de">Easy German (YouTube)</td><td class="trc">Altyazılı sokak videoları</td></tr><tr><td class="de">Tandem App</td><td class="trc">Native Alman ile konuşma pratiği</td></tr><tr><td class="de">Goethe Institut</td><td class="trc">B1 sınav materyalleri</td></tr></table><div class="tip"><strong>💡 B1 SINAVI:</strong> Goethe B1 veya Telc B1 — Almanya vize ve vatandaşlık için geçerli. Ücret ~150-200€.</div></div>`;
+  document.getElementById('progressContent').innerHTML=html;
+}
+
+// ============================================================
+// PRINT / EXPORT
+// ============================================================
+function printSection(title, content){
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${title}</title>
+  <style>
+    body{font-family:Arial,sans-serif;padding:20px;max-width:800px;margin:0 auto;font-size:13px;}
+    h1{color:#c8860a;border-bottom:2px solid #c8860a;padding-bottom:8px;margin-bottom:16px;}
+    h2{color:#c8860a;margin:16px 0 8px;font-size:14px;}
+    table{width:100%;border-collapse:collapse;margin-bottom:12px;}
+    td,th{border:1px solid #ddd;padding:6px 8px;text-align:left;}
+    th{background:#f5f0e0;font-size:11px;}
+    .de{color:#c8860a;font-weight:bold;}
+    .tr{color:#555;font-style:italic;}
+    .note{color:#999;font-size:11px;}
+    .tip{background:#fffbf0;border-left:3px solid #c8860a;padding:8px 10px;margin-top:8px;font-size:12px;}
+    .phrase-row{border-bottom:1px solid #eee;padding:6px 0;}
+    @media print{.no-print{display:none;}}
+  </style></head><body>
+  <button class="no-print" onclick="window.print()" style="background:#c8860a;color:white;border:none;padding:8px 16px;cursor:pointer;margin-bottom:16px;font-size:13px;">🖨️ Yazdır / PDF Kaydet</button>
+  <h1>${title}</h1>${content}</body></html>`);
+  w.document.close();
+}
+
+function printToday(){
+  const todayWords=VOCAB.filter(v=>v.day===ST.today);
+  let html=`<p style="color:#888;margin-bottom:12px;">Gün ${ST.today} — ${todayWords.length} kelime</p>`;
+  html+=`<table><tr><th>Artikel</th><th>Almanca</th><th>Türkçe</th><th>Örnek Cümle</th></tr>`;
+  todayWords.forEach(v=>{
+    html+=`<tr><td class="de">${v.art||'—'}</td><td class="de">${v.de}</td><td class="tr">${v.tr}</td><td style="font-size:11px;color:#666">${v.ex}</td></tr>`;
+  });
+  html+='</table>';
+  printSection(`Gün ${ST.today} — Kelimelerim`, html);
+}
+
+function printAll(){
+  const learned=ST.learned.map(l=>VOCAB.find(v=>v.de===l.id)).filter(Boolean);
+  if(learned.length===0){showToast('Henüz öğrenilen kelime yok!');return;}
+  let html=`<p style="color:#888;margin-bottom:12px;">Toplam ${learned.length} kelime öğrenildi.</p>`;
+  // Group by day
+  const days=[...new Set(learned.map(v=>v.day))].sort((a,b)=>a-b);
+  days.forEach(d=>{
+    const dWords=learned.filter(v=>v.day===d);
+    html+=`<h2>Gün ${d}</h2><table><tr><th>Artikel</th><th>Almanca</th><th>Türkçe</th></tr>`;
+    dWords.forEach(v=>{html+=`<tr><td class="de">${v.art||'—'}</td><td class="de">${v.de}</td><td class="tr">${v.tr}</td></tr>`;});
+    html+='</table>';
+  });
+  printSection('Tüm Öğrendiklerim', html);
+}
+
+function printGrammar(){
+  const week=ST.week||1;
+  let html='';
+  GRAM_TABS.filter(t=>t.week<=week).forEach(t=>{
+    const tmp=document.createElement('div');
+    tmp.innerHTML=GRAM_CONTENT[t.id]||'';
+    // Remove speak buttons for print
+    tmp.querySelectorAll('button').forEach(b=>b.remove());
+    html+=`<h2>${t.label}</h2>${tmp.innerHTML}<br>`;
+  });
+  printSection('Gramer Rehberim', html);
+}
+
+function printPhrases(){
+  let html='';
+  for(const [cat,items] of Object.entries(PHRASES)){
+    html+=`<h2>${cat}</h2>`;
+    items.forEach(p=>{
+      html+=`<div class="phrase-row"><span class="de">${p.de}</span> &nbsp;→&nbsp; <span class="tr">${p.tr}</span></div>`;
+    });
+    html+='<br>';
+  }
+  printSection('Günlük Kalıplarım', html);
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+load();
+renderPhrases();
+renderSentences();
+renderTimeline();
+renderProgress();
+updateHomeStats();
+updateHeader();
+</script>
+</body>
+</html>
